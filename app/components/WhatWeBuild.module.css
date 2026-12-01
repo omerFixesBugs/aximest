@@ -1,0 +1,78 @@
+/* the last row of the red hero, so it is on screen from the first second */
+.strip {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: grid;
+  grid-template-columns: var(--clamp-120, 120px) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--grid-gutter);
+  padding: var(--clamp-12) 0;
+  background: var(--red-500);
+  color: var(--black);
+  border-top: 1px dashed currentColor;
+}
+
+.label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--clamp-12);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--grid-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--clamp-12);
+  padding: var(--clamp-12) 0;
+  transition: color 0.3s var(--ease-power2-out);
+}
+
+.item:hover { color: var(--white); }
+
+.icon { flex: none; width: max(22px, 1.6vw); height: max(22px, 1.6vw); }
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: max(16px, 1.25vw);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.arrow {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-left: auto;
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition: opacity 0.3s, transform 0.3s var(--ease-power2-out);
+}
+
+.item:hover .arrow,
+.item:focus-visible .arrow { opacity: 1; transform: none; }
+
+@media (max-width: 1199px) {
+  .list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 699px) {
+  .strip { grid-template-columns: 1fr; gap: var(--clamp-12); }
+  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--clamp-16); row-gap: 0; }
+  .arrow { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item, .arrow { transition: none; }
+}

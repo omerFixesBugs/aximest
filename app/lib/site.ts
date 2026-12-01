@@ -19,56 +19,103 @@ export type Service = {
   title: string;
   description: string;
   slug: string;
+  /** Hero photo in public/images/services; without one the page shows the abstract stand-in. */
+  image?: string;
+  /** Short name in the home page "What we build" strip; services without one stay out of it. */
+  short?: string;
 };
 
 export const services: Service[] = [
   {
-    id: "ai",
+    id: "websites",
     index: "S/001",
+    title: "Website Development",
+    description:
+      "Company websites, e-commerce stores and landing pages — fast, mobile-friendly and easy to update.",
+    slug: "/services/website-development",
+    short: "Websites",
+  },
+  {
+    id: "enterprise-software",
+    index: "S/002",
+    title: "Business Software",
+    description:
+      "Custom ERP, CRM, POS, school and accounting software that replaces spreadsheets and paper.",
+    slug: "/services/enterprise-software",
+    image: "/images/services/enterprise-software.jpg",
+    short: "Business Software",
+  },
+  {
+    id: "mobile-apps",
+    index: "S/003",
+    title: "Mobile App Development",
+    description:
+      "Android and iOS apps for your customers or your team.",
+    slug: "/services/mobile-app-development",
+    short: "Mobile Apps",
+  },
+  {
+    id: "ai",
+    index: "S/004",
     title: "Artificial Intelligence (AI)",
     description:
       "Put AI to work on real operations: RAG knowledge assistants, support chatbots and voice agents, agentic workflow automation, document processing and private LLMs, evaluated and monitored in production.",
     slug: "/services/artificial-intelligence",
+    image: "/images/services/ai.jpg",
+    short: "AI Solutions",
+  },
+  {
+    id: "games",
+    index: "S/005",
+    title: "Game Development",
+    description:
+      "Browser and mobile games, from idea to launch.",
+    slug: "/services/game-development",
+    short: "Games",
+  },
+  {
+    id: "seo-marketing",
+    index: "S/006",
+    title: "SEO & Digital Marketing",
+    description:
+      "Get found on Google and grow your sales online.",
+    slug: "/services/seo-digital-marketing",
+    short: "SEO & Marketing",
   },
   {
     id: "product-development",
-    index: "S/002",
+    index: "S/007",
     title: "Product Development",
     description:
       "Bring market-ready products to life: UX design, prototypes & MVPs, SaaS, e-commerce, web and mobile applications, from planning and design to coding, testing, and ongoing maintenance.",
     slug: "/services/product-development",
+    image: "/images/services/product-development.jpg",
   },
   {
     id: "data",
-    index: "S/003",
+    index: "S/008",
     title: "Data & Analytics",
     description:
       "Turn scattered data into decisions: data pipelines and warehouses, BI dashboards, natural-language analytics and forecasting models your team can trust.",
     slug: "/services/data-analytics",
   },
   {
-    id: "enterprise-software",
-    index: "S/004",
-    title: "Enterprise Software",
-    description:
-      "Scale effectively: ERP and CRM implementation, custom platforms, advanced integrations, and security and support systems that keep your infrastructure safe.",
-    slug: "/services/enterprise-software",
-  },
-  {
     id: "advisory",
-    index: "S/005",
+    index: "S/009",
     title: "Advisory",
     description:
       "Gain strategic insights from our fractional CTOs, benefit from comprehensive technical reviews, and accelerate development with expert backend, frontend, and DevOps solutions.",
     slug: "/services/advisory",
+    image: "/images/services/advisory.jpg",
   },
   {
     id: "blockchain",
-    index: "S/006",
+    index: "S/010",
     title: "Blockchain",
     description:
       "Delivering secure immutable data, smart contract development, tokenomics, and zero-knowledge proof technologies to optimize security, transparency, and financial operations.",
     slug: "/services/blockchain",
+    image: "/images/services/blockchain.jpg",
   },
 ];
 
@@ -518,6 +565,62 @@ export const serviceDetail: Record<
   string,
   { abbr: string; statement: string; intro: string; capabilities: string[]; items: { n: string; title: string; slug: string; body: string }[] }
 > = {
+  websites: {
+    abbr: "WEBSD",
+    statement: "Websites that bring you customers.",
+    intro: "Company websites, e-commerce stores and landing pages: fast, mobile-friendly and easy to update. You get a site your team can edit without calling a developer.",
+    capabilities: ["Design", "Development", "Online Stores", "Easy Editing", "Speed & Hosting", "Visitor Analytics"],
+    items: [
+      { n: "001", title: "Company Websites", slug: "company-websites", body: "A clear, professional site that explains what you do and makes it easy to contact you." },
+      { n: "002", title: "E-commerce Stores", slug: "e-commerce-stores", body: "Online shops with product pages, cart, checkout and local payments like bKash, Nagad and cards." },
+      { n: "003", title: "Landing Pages", slug: "landing-pages", body: "One focused page for a product, offer or campaign, built to turn visitors into enquiries." },
+      { n: "004", title: "Website Redesign", slug: "website-redesign", body: "Your old site, rebuilt to look current, load fast and work well on phones." },
+      { n: "005", title: "Easy Content Editing", slug: "content-editing", body: "Change text, photos and prices yourself, without touching code." },
+      { n: "006", title: "Hosting & Care", slug: "hosting-care", body: "We keep the site online, backed up, secure and up to date." },
+    ],
+  },
+  "mobile-apps": {
+    abbr: "MOBIL",
+    statement: "Apps your customers and your team will actually open.",
+    intro: "Android and iOS apps for your customers or your team. We design, build and publish the app, then keep it updated as phones and stores change.",
+    capabilities: ["App Design", "Android", "iOS", "One Codebase", "Store Launch", "Updates & Support"],
+    items: [
+      { n: "001", title: "Customer Apps", slug: "customer-apps", body: "Ordering, booking or loyalty apps that keep your customers coming back." },
+      { n: "002", title: "Apps for Your Team", slug: "team-apps", body: "Field, sales and delivery apps that let staff work from their phones." },
+      { n: "003", title: "Android & iOS from One Codebase", slug: "cross-platform-apps", body: "One app that runs on both, so you pay for one build instead of two." },
+      { n: "004", title: "App Design", slug: "app-design", body: "Screens and flows designed so people know what to tap without instructions." },
+      { n: "005", title: "Play Store & App Store Launch", slug: "store-launch", body: "We prepare the listing, handle the review and get the app published." },
+      { n: "006", title: "App Support & Updates", slug: "app-support", body: "Fixes, new features and updates for new phone versions after launch." },
+    ],
+  },
+  games: {
+    abbr: "GAMES",
+    statement: "Games people want to play again.",
+    intro: "Browser and mobile games, from first idea to launch. We design the gameplay, build it, and help you release and update it.",
+    capabilities: ["Game Design", "Browser Games", "Mobile Games", "Art & Animation", "Multiplayer", "Launch & Updates"],
+    items: [
+      { n: "001", title: "Browser Games", slug: "browser-games", body: "Games that play instantly on a website, with nothing to install." },
+      { n: "002", title: "Mobile Games", slug: "mobile-games", body: "Android and iOS games built for short sessions and touch controls." },
+      { n: "003", title: "Game Design & Prototypes", slug: "game-prototypes", body: "A playable first version to test the idea before building the full game." },
+      { n: "004", title: "Game Art & Animation", slug: "game-art", body: "Characters, worlds and effects that give the game its own look." },
+      { n: "005", title: "Multiplayer & Leaderboards", slug: "multiplayer", body: "Play with friends, compete on scores and keep players coming back." },
+      { n: "006", title: "Launch & Live Updates", slug: "game-launch", body: "Store release, new levels and fixes after players arrive." },
+    ],
+  },
+  "seo-marketing": {
+    abbr: "SEOMK",
+    statement: "Get found when customers are looking.",
+    intro: "Get found on Google and grow your sales online. We improve your search ranking, run your ads and social media, and show you clearly what each one brings in.",
+    capabilities: ["SEO", "Local Search", "Online Ads", "Social Media", "Content", "Reporting"],
+    items: [
+      { n: "001", title: "Search Engine Optimisation (SEO)", slug: "seo", body: "Fix and improve your site so it ranks higher on Google for what your customers search." },
+      { n: "002", title: "Local SEO & Google Business Profile", slug: "local-seo", body: "Show up on Google Maps and local searches near your shop or office." },
+      { n: "003", title: "Google & Facebook Ads", slug: "online-ads", body: "Paid ads aimed at the right people, with a clear budget and results you can see." },
+      { n: "004", title: "Social Media Marketing", slug: "social-media", body: "Regular posts and campaigns on Facebook, Instagram and other channels." },
+      { n: "005", title: "Content & Blog Writing", slug: "content-writing", body: "Articles and page copy that answer customers' questions and bring search traffic." },
+      { n: "006", title: "Reports You Can Read", slug: "marketing-reports", body: "A simple monthly report: visitors, enquiries and sales, and what we change next." },
+    ],
+  },
   advisory: {
     abbr: "ADVSR",
     statement: "Leverage the proficiency of our senior team of experts.",
@@ -573,7 +676,7 @@ export const serviceDetail: Record<
   "enterprise-software": {
     abbr: "ENTRP",
     statement: "Operational systems that hold up under real load.",
-    intro: "Scale effectively: streamline operations with customized platforms, enhance productivity through advanced integrations, and secure your infrastructure with robust support systems.",
+    intro: "Custom ERP, CRM, POS, school and accounting software that replaces spreadsheets and paper. We build it around how your business already works, connect it to the tools you use, and keep it running.",
     capabilities: ["Custom Platforms", "ERP & CRM", "Integrations", "Data Migration", "Security", "24/7 Support"],
     items: [
       { n: "001", title: "Custom Platforms", slug: "custom-platforms", body: "Software shaped around how your business works, not the other way round." },

@@ -362,7 +362,8 @@
   .intro { padding: var(--clamp-28) 0 var(--clamp-28); }
   .side { flex-direction: column; align-items: stretch; }
   .lede { font-size: 15px; }
-  .flow { grid-template-columns: 1fr; row-gap: 28px; align-content: center; }
+  /* order: the "What we build" strip comes up under the buttons, ahead of the diagram */
+  .flow { order: 1; grid-template-columns: 1fr; row-gap: 28px; align-content: center; padding-top: var(--clamp-28); }
   .col, .col[data-side="out"] { align-items: center; }
   .col ul, .col[data-side="out"] ul { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px; }
   .colLabel { display: none; }

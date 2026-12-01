@@ -1,5 +1,6 @@
 "use client";
 
+import WhatWeBuild from "./WhatWeBuild";
 import {
   useEffect,
   useRef,
@@ -361,6 +362,9 @@ export default function Hero() {
           </ul>
         </div>
       </div>
+
+      {/* what we make, in plain words, before anything else on the page */}
+      <WhatWeBuild />
     </section>
   );
 }
