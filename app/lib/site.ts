@@ -260,6 +260,8 @@ export type ProjectCategory = (typeof projectCategories)[number];
 export const projects: {
   n: string; name: string; slug: string; kind: string; group: ProjectCategory;
   image: string; scope: string[]; body: string;
+  /** Live site, linked as "Visit website" from its /work page. */
+  url?: string;
 }[] = [
   { n: "01", name: "Styllar", slug: "styllar", kind: "Marketplace", group: "Web 3", image: "/images/projects/styllar.jpg",
     scope: ["Cross-chain marketplace", "On-chain royalties", "Batch listings", "High-volume settlement layer"],
@@ -279,6 +281,50 @@ export const projects: {
   { n: "06", name: "Ledgerbase", slug: "ledgerbase", kind: "Fintech", group: "Business Software", image: "/images/projects/ledgerbase.jpg",
     scope: ["Double-entry ledger", "Reconciliation engine", "Built for millions of daily postings"],
     body: "A double-entry ledger and reconciliation engine handling millions of daily postings." },
+  { n: "07", name: "Ihan Tours and Travels", slug: "ihan-tours", kind: "Travel agency", group: "Websites", image: "/images/projects/ihan-tours.webp",
+    url: "https://www.ihantoursandtravels.com/",
+    scope: ["Umrah and tour packages", "Inbound travel and visa pages", "English and Bangla versions", "Tour booking and live chat"],
+    body: "A website for a Dhaka travel operator: Umrah packages, private and group tours, inbound travel and visa help, in English and Bangla." },
+  { n: "08", name: "Explore China BD", slug: "explore-china-bd", kind: "Study abroad consultancy", group: "Websites", image: "/images/projects/explore-china-bd.webp",
+    url: "https://www.explorechinabd.com/",
+    scope: ["University admission and scholarships", "Chinese visa guidance", "Student stories", "Call, WhatsApp and free consultation"],
+    body: "A website for a Bangladesh consultancy that helps students and families with Chinese university admission, scholarships and visas." },
+  { n: "09", name: "TYSHA Architecture", slug: "tysha", kind: "Architecture studio (concept)", group: "Websites", image: "/images/projects/tysha.webp",
+    url: "https://tyshahello.win/",
+    scope: ["Projects and method pages", "Decibel-themed navigation", "Optional sound", "Studio and contact"],
+    body: "A concept website for an architecture studio that designs quiet private houses, told through noise levels that fall as you move through the site." },
+  { n: "10", name: "Holographik", slug: "holographik", kind: "Brand and motion studio", group: "Websites", image: "/images/projects/holographik.webp",
+    url: "https://www.holographik.co/",
+    scope: ["Showreel", "Selected work", "Studio info and process", "Archive and contact"],
+    body: "A website for a brand and motion studio that creates identities, websites and motion for companies in tech, sport, fashion and culture." },
+  { n: "11", name: "20 Years of Kategora", slug: "kategora-20", kind: "Anniversary website", group: "Websites", image: "/images/projects/kategora-20.webp",
+    url: "https://20.kategora.com/en",
+    scope: ["Manifesto film", "History of places and openings", "Interviews with the team", "English version"],
+    body: "An anniversary website for Kategora's 20 years, told through the places they created and the people who made them." },
+  { n: "12", name: "FOX Studio Lot", slug: "fox-studio-lot", kind: "Film studio", group: "Websites", image: "/images/projects/fox-studio-lot.webp",
+    url: "https://foxstudiolot.com/",
+    scope: ["Filming stages", "Production and post-production services", "Production offices", "News and stories"],
+    body: "A website for a film and TV studio facility: stages, production and post-production services, offices and events." },
+  { n: "13", name: "Wix Studio Japan", slug: "wix-studio-agency", kind: "Product marketing site", group: "Websites", image: "/images/projects/wix-studio-agency.webp",
+    url: "https://www.wixstudio-agency.com/",
+    scope: ["Product overview for agencies", "Showcase of sites built with it", "Design, development and CMS features", "Brochure download"],
+    body: "A Japanese marketing website for Wix Studio, presenting the web design platform to agencies." },
+  { n: "14", name: "Propagande Studio", slug: "propagande", kind: "Creative development studio", group: "Websites", image: "/images/projects/propagande.webp",
+    url: "https://propagande.studio/",
+    scope: ["Showreel", "Projects and awards", "Services", "Team and contact"],
+    body: "A website for an interactive and creative development studio, with its showreel, award-winning projects, services and team." },
+  { n: "15", name: "WOOLAB", slug: "woolab", kind: "Creative studio", group: "Websites", image: "/images/projects/woolab.webp",
+    url: "https://woolab.art/life",
+    scope: ["Illustrated, clickable room", "Chinese and English", "Studio lab page", "Small interactive story"],
+    body: "A playful illustrated website for a small studio “where a sheep keeps shop”, in Chinese and English, where things in the room can be clicked." },
+  { n: "16", name: "Aura Underground", slug: "aura-underground", kind: "Browser racing game", group: "Websites", image: "/images/projects/aura-underground.webp",
+    url: "https://underground.auravinyl.com/",
+    scope: ["Online racing in the browser", "Car builder with real Aura wraps", "Phone, tablet and keyboard controls", "Night city track"],
+    body: "A racing game that runs in the browser: race real drivers through the city at night, build your car and wrap it in real Aura film." },
+  { n: "17", name: "First Chair", slug: "first-chair", kind: "App website", group: "Websites", image: "/images/projects/first-chair.webp",
+    url: "https://www.firstchair.app/",
+    scope: ["App showcase", "Membership sign-up", "Frequently asked questions", "Blog and design guide"],
+    body: "A website for First Chair, a membership app for furnishing your home: designs from a photo of your room, 100+ brands and a concierge team." },
 ];
 
 
@@ -491,9 +537,12 @@ export const cardGrids: {
       title: p.name,
       body: p.body,
       slug: p.slug,
-      intro: `A ${p.kind} project from our ${p.group} work, shipped and running in production.`,
+      intro: p.url
+        ? `A website our team built, live at ${new URL(p.url).hostname.replace(/^www\./, "")}.`
+        : `A ${p.kind} project from our ${p.group} work, shipped and running in production.`,
       points: p.scope,
       image: p.image,
+      url: p.url,
     })),
   },
 ];
