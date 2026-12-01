@@ -317,7 +317,7 @@ export const projects: {
     url: "https://woolab.art/life",
     scope: ["Illustrated, clickable room", "Chinese and English", "Studio lab page", "Small interactive story"],
     body: "A playful illustrated website for a small studio “where a sheep keeps shop”, in Chinese and English, where things in the room can be clicked." },
-  { n: "16", name: "Aura Underground", slug: "aura-underground", kind: "Browser racing game", group: "Websites", image: "/images/projects/aura-underground.webp",
+  { n: "16", name: "Aura Underground", slug: "aura-underground", kind: "Browser racing game", group: "Games", image: "/images/projects/aura-underground.webp",
     url: "https://underground.auravinyl.com/",
     scope: ["Online racing in the browser", "Car builder with real Aura wraps", "Phone, tablet and keyboard controls", "Night city track"],
     body: "A racing game that runs in the browser: race real drivers through the city at night, build your car and wrap it in real Aura film." },
@@ -538,7 +538,7 @@ export const cardGrids: {
       body: p.body,
       slug: p.slug,
       intro: p.url
-        ? `A website our team built, live at ${new URL(p.url).hostname.replace(/^www\./, "")}.`
+        ? `Our team worked on this website, live at ${new URL(p.url).hostname.replace(/^www\./, "")}.`
         : `A ${p.kind} project from our ${p.group} work, shipped and running in production.`,
       points: p.scope,
       image: p.image,
