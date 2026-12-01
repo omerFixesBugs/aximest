@@ -1,19 +1,46 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import PageTheme from "../components/PageTheme";
 import PageHero from "../components/PageHero";
 import FilterPills from "../components/FilterPills";
-import Accordion from "../components/Accordion";
-import { projectGroups, projects, site } from "../lib/site";
+import Accordion, { type AccordionRow } from "../components/Accordion";
+import { cardGrids, projectCategories, projects, site, type ProjectCategory } from "../lib/site";
 import styles from "./projects.module.css";
 
+const products = cardGrids.find((g) => g.id === "products")!;
+
+/**
+ * Our own products first, then client work, with Web 3 last. Numbers follow
+ * this "All" order, so a project keeps its number under every filter.
+ */
+const all: (AccordionRow & { category: ProjectCategory })[] = [
+  ...products.items
+    .filter((p) => p.category)
+    .map((p) => ({
+      name: p.title,
+      kind: p.tag ?? p.category!,
+      body: p.body,
+      category: p.category!,
+      link: { href: `${products.base}/${p.slug}`, label: "View product" },
+    })),
+  ...[...projects]
+    .sort((a, b) => Number(a.group === "Web 3") - Number(b.group === "Web 3"))
+    .map((p) => ({
+      name: p.name,
+      kind: p.kind,
+      body: p.body,
+      category: p.group,
+      link: { href: `/work/${p.slug}`, label: "View project" },
+    })),
+].map((row, i) => ({ ...row, n: String(i + 1).padStart(2, "0") }));
+
+// a category only gets a filter once it has a project
+const filters = ["All", ...projectCategories.filter((c) => all.some((r) => r.category === c))];
+
 export default function ProjectsView() {
-  const [group, setGroup] = useState(projectGroups[0]);
-  const rows = useMemo(
-    () => projects.filter((p) => p.group === group),
-    [group],
-  );
+  const [filter, setFilter] = useState("All");
+  const rows = filter === "All" ? all : all.filter((r) => r.category === filter);
 
   return (
     <>
@@ -28,15 +55,15 @@ export default function ProjectsView() {
 
       <div className={styles.filters}>
         <FilterPills
-          options={projectGroups}
-          active={group}
-          onChange={setGroup}
+          options={filters}
+          active={filter}
+          onChange={setFilter}
           label="Filter projects"
         />
       </div>
 
       <section className={styles.list}>
-        <Accordion rows={rows} />
+        <Accordion key={filter} rows={rows} />
       </section>
     </>
   );

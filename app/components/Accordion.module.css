@@ -168,6 +168,26 @@
   .panelInner p { padding-left: 0; }
 }
 
+/* "View product" under an open row, lined up with its text */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--clamp-12);
+  margin: 0 0 var(--clamp-24) calc(var(--clamp-90) + var(--grid-gutter));
+  font-family: var(--font-mono);
+  font-size: var(--clamp-12);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.link:hover { opacity: 0.62; }
+
+.linkIcon { width: var(--clamp-14); height: var(--clamp-12); }
+
+@media (max-width: 899px) {
+  .link { margin-left: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .panel { transition: none; }
 }
