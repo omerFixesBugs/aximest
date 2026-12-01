@@ -40,7 +40,7 @@ export const services: Service[] = [
     index: "S/002",
     title: "Business Software",
     description:
-      "Custom ERP, CRM, POS, school and accounting software that replaces spreadsheets and paper.",
+      "Scale effectively: custom ERP, CRM, POS, school and accounting software that replaces spreadsheets and paper, with advanced integrations and the security and support systems that keep your operations running.",
     slug: "/services/enterprise-software",
     image: "/images/services/enterprise-software.jpg",
     short: "Business Software",
@@ -116,6 +116,37 @@ export const services: Service[] = [
       "Delivering secure immutable data, smart contract development, tokenomics, and zero-knowledge proof technologies to optimize security, transparency, and financial operations.",
     slug: "/services/blockchain",
     image: "/images/services/blockchain.jpg",
+  },
+];
+
+/**
+ * The home page Services stack: the six core services with their full teasers,
+ * then one card that gathers websites, apps, games and marketing. /services,
+ * the header menu and the footer still list all ten separately.
+ */
+export const homeServices: {
+  /** Picks the ServiceGlyph scene. */
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+  /** Extra links under the button, for the combined card. */
+  links?: { label: string; href: string }[];
+}[] = [
+  ...["ai", "product-development", "data", "enterprise-software", "advisory", "blockchain"].map((id) => {
+    const s = services.find((x) => x.id === id)!;
+    return { id, title: s.title, description: s.description, href: s.slug };
+  }),
+  {
+    id: "websites",
+    title: "Websites, Apps & Games",
+    description:
+      "Get online and get found: company websites and online stores, Android and iOS apps for your customers or your team, browser and mobile games, and the SEO and digital marketing that bring people to them.",
+    href: "/services/website-development",
+    links: ["websites", "mobile-apps", "games", "seo-marketing"].map((id) => {
+      const s = services.find((x) => x.id === id)!;
+      return { label: s.short ?? s.title, href: s.slug };
+    }),
   },
 ];
 
@@ -267,76 +298,77 @@ export const projects: {
   /** One line under the /work page's numbered list. */
   note?: string;
 }[] = [
-  { n: "01", name: "Styllar", slug: "styllar", kind: "Marketplace", group: "Web 3", image: "/images/projects/styllar.jpg",
-    scope: ["Cross-chain marketplace", "On-chain royalties", "Batch listings", "High-volume settlement layer"],
-    body: "A cross-chain marketplace with on-chain royalties, batch listings and a settlement layer built for volume." },
-  { n: "02", name: "Sonr", slug: "sonr", kind: "Layer 1", group: "Web 3", image: "/images/projects/sonr.jpg",
-    scope: ["Protocol design", "Validator tooling", "An SDK that keeps app teams clear of consensus"],
-    body: "Protocol design, validator tooling and an SDK that lets application teams ship without touching consensus." },
-  { n: "03", name: "Formula E: High Voltage", slug: "formula-e-high-voltage", kind: "GameFi", group: "Web 3", image: "/images/projects/formula-e.jpg",
-    scope: ["Racing title", "Tokenised in-game assets", "In-game economy", "Custody layer players never see"],
-    body: "A racing title with tokenised assets, an in-game economy and a custody layer players never have to think about." },
-  { n: "04", name: "Northbound Health", slug: "northbound-health", kind: "Platform", group: "Business Software", image: "/images/projects/northbound-health.jpg",
-    scope: ["Patient scheduling", "Health records", "Billing", "HIPAA-compliant platform"],
-    body: "A HIPAA-compliant care platform: scheduling, records and billing consolidated into one operational system." },
-  { n: "05", name: "Cargoline", slug: "cargoline", kind: "Logistics", group: "Business Software", image: "/images/projects/cargoline.jpg",
-    scope: ["Fleet telemetry", "Route optimisation", "Dispatch console", "Replaced a decade of spreadsheets"],
-    body: "Fleet telemetry, route optimisation and a dispatch console replacing a decade of spreadsheets." },
-  { n: "06", name: "Ledgerbase", slug: "ledgerbase", kind: "Fintech", group: "Business Software", image: "/images/projects/ledgerbase.jpg",
-    scope: ["Double-entry ledger", "Reconciliation engine", "Built for millions of daily postings"],
-    body: "A double-entry ledger and reconciliation engine handling millions of daily postings." },
-  { n: "07", name: "Ihan Tours and Travels", slug: "ihan-tours", kind: "Travel agency", group: "Websites", image: "/images/projects/ihan-tours.webp",
+  { n: "01", name: "Ihan Tours and Travels", slug: "ihan-tours", kind: "Travel agency", group: "Websites", image: "/images/projects/ihan-tours.webp",
     url: "https://www.ihantoursandtravels.com/",
     scope: ["Umrah and tour packages", "Inbound travel and visa pages", "English and Bangla versions", "Tour booking and live chat"],
     body: "A website for a Dhaka travel operator: Umrah packages, private and group tours, inbound travel and visa help, in English and Bangla." },
-  { n: "08", name: "Explore China BD", slug: "explore-china-bd", kind: "Study abroad consultancy", group: "Websites", image: "/images/projects/explore-china-bd.webp",
+  { n: "02", name: "Explore China BD", slug: "explore-china-bd", kind: "Study abroad consultancy", group: "Websites", image: "/images/projects/explore-china-bd.webp",
     url: "https://www.explorechinabd.com/",
     scope: ["University admission and scholarships", "Chinese visa guidance", "Student stories", "Call, WhatsApp and free consultation"],
     body: "A website for a Bangladesh consultancy that helps students and families with Chinese university admission, scholarships and visas." },
-  { n: "09", name: "TYSHA Architecture", slug: "tysha", kind: "Architecture studio (concept)", group: "Websites", image: "/images/projects/tysha.webp",
+  { n: "03", name: "TYSHA Architecture", slug: "tysha", kind: "Architecture studio (concept)", group: "Websites", image: "/images/projects/tysha.webp",
     url: "https://tyshahello.win/",
     scope: ["Projects and method pages", "Decibel-themed navigation", "Optional sound", "Studio and contact"],
     body: "A concept website for an architecture studio that designs quiet private houses, told through noise levels that fall as you move through the site." },
-  { n: "10", name: "Holographik", slug: "holographik", kind: "Brand and motion studio", group: "Websites", image: "/images/projects/holographik.webp",
+  { n: "04", name: "Holographik", slug: "holographik", kind: "Brand and motion studio", group: "Websites", image: "/images/projects/holographik.webp",
     url: "https://www.holographik.co/",
     scope: ["Showreel", "Selected work", "Studio info and process", "Archive and contact"],
     body: "A website for a brand and motion studio that creates identities, websites and motion for companies in tech, sport, fashion and culture." },
-  { n: "11", name: "20 Years of Kategora", slug: "kategora-20", kind: "Anniversary website", group: "Websites", image: "/images/projects/kategora-20.webp",
+  { n: "05", name: "20 Years of Kategora", slug: "kategora-20", kind: "Anniversary website", group: "Websites", image: "/images/projects/kategora-20.webp",
     url: "https://20.kategora.com/en",
     scope: ["Manifesto film", "History of places and openings", "Interviews with the team", "English version"],
     body: "An anniversary website for Kategora's 20 years, told through the places they created and the people who made them." },
-  { n: "12", name: "FOX Studio Lot", slug: "fox-studio-lot", kind: "Film studio", group: "Websites", image: "/images/projects/fox-studio-lot.webp",
+  { n: "06", name: "FOX Studio Lot", slug: "fox-studio-lot", kind: "Film studio", group: "Websites", image: "/images/projects/fox-studio-lot.webp",
     url: "https://foxstudiolot.com/",
     scope: ["Filming stages", "Production and post-production services", "Production offices", "News and stories"],
     body: "A website for a film and TV studio facility: stages, production and post-production services, offices and events." },
-  { n: "13", name: "Wix Studio Japan", slug: "wix-studio-agency", kind: "Product marketing site", group: "Websites", image: "/images/projects/wix-studio-agency.webp",
+  { n: "07", name: "Wix Studio Japan", slug: "wix-studio-agency", kind: "Product marketing site", group: "Websites", image: "/images/projects/wix-studio-agency.webp",
     url: "https://www.wixstudio-agency.com/",
     scope: ["Product overview for agencies", "Showcase of sites built with it", "Design, development and CMS features", "Brochure download"],
     body: "A Japanese marketing website for Wix Studio, presenting the web design platform to agencies." },
-  { n: "14", name: "Propagande Studio", slug: "propagande", kind: "Creative development studio", group: "Websites", image: "/images/projects/propagande.webp",
+  { n: "08", name: "Propagande Studio", slug: "propagande", kind: "Creative development studio", group: "Websites", image: "/images/projects/propagande.webp",
     url: "https://propagande.studio/",
     scope: ["Showreel", "Projects and awards", "Services", "Team and contact"],
     body: "A website for an interactive and creative development studio, with its showreel, award-winning projects, services and team." },
-  { n: "15", name: "WOOLAB", slug: "woolab", kind: "Creative studio", group: "Websites", image: "/images/projects/woolab.webp",
+  { n: "09", name: "WOOLAB", slug: "woolab", kind: "Creative studio", group: "Websites", image: "/images/projects/woolab.webp",
     url: "https://woolab.art/life",
     scope: ["Illustrated, clickable room", "Chinese and English", "Studio lab page", "Small interactive story"],
     body: "A playful illustrated website for a small studio “where a sheep keeps shop”, in Chinese and English, where things in the room can be clicked." },
-  { n: "16", name: "Aura Underground", slug: "aura-underground", kind: "Browser racing game", group: "Games", image: "/images/projects/aura-underground.webp",
+  { n: "10", name: "Aura Underground", slug: "aura-underground", kind: "Browser racing game", group: "Games", image: "/images/projects/aura-underground.webp",
     url: "https://underground.auravinyl.com/",
     scope: ["Online racing in the browser", "Car builder with real Aura wraps", "Phone, tablet and keyboard controls", "Night city track"],
     body: "A racing game that runs in the browser: race real drivers through the city at night, build your car and wrap it in real Aura film." },
-  { n: "17", name: "First Chair", slug: "first-chair", kind: "App website", group: "Websites", image: "/images/projects/first-chair.webp",
+  { n: "11", name: "First Chair", slug: "first-chair", kind: "App website", group: "Websites", image: "/images/projects/first-chair.webp",
     url: "https://www.firstchair.app/",
     scope: ["App showcase", "Membership sign-up", "Frequently asked questions", "Blog and design guide"],
     body: "A website for First Chair, a membership app for furnishing your home: designs from a photo of your room, 100+ brands and a concierge team." },
   // TODO(Omer): final product name. Never name the client or their business here.
-  { n: "18", name: "AI Room Visualizer", slug: "ai-room-visualizer", kind: "AI room visualisation", group: "AI",
+  { n: "12", name: "AI Room Visualizer", slug: "ai-room-visualizer", kind: "AI room visualisation", group: "AI",
     // TODO(Omer): neutral placeholder; replace with the real before/after image
     image: "/images/projects/ai-room-visualizer.webp",
     scope: ["Room photo analysis with AI", "Best-match suggestions from the shop's own stock", "Realistic \"see it in your room\" images", "Works for curtains, furniture and paint shops"],
     body: "Customers see a curtain hanging on their own wall before they buy it.",
     intro: "Built for a curtain showroom. A customer brings a photo of their own room, and the AI reads its layout, wall colours, light and style. It suggests the best-matching curtains from the showroom's own stock, then creates a realistic image of that curtain on the customer's own wall. Customers can also pick any other curtain in the showroom and see it in their room the same way.",
     note: "The same system works for furniture shops and paint shops: customers see the furniture, or the new wall colour, in a realistic image of their own room." },
+  // Example projects: no live site, so they sit after our real work everywhere.
+  { n: "13", name: "Northbound Health", slug: "northbound-health", kind: "Platform", group: "Business Software", image: "/images/projects/northbound-health.jpg",
+    scope: ["Patient scheduling", "Health records", "Billing", "HIPAA-compliant platform"],
+    body: "A HIPAA-compliant care platform: scheduling, records and billing consolidated into one operational system." },
+  { n: "14", name: "Cargoline", slug: "cargoline", kind: "Logistics", group: "Business Software", image: "/images/projects/cargoline.jpg",
+    scope: ["Fleet telemetry", "Route optimisation", "Dispatch console", "Replaced a decade of spreadsheets"],
+    body: "Fleet telemetry, route optimisation and a dispatch console replacing a decade of spreadsheets." },
+  { n: "15", name: "Ledgerbase", slug: "ledgerbase", kind: "Fintech", group: "Business Software", image: "/images/projects/ledgerbase.jpg",
+    scope: ["Double-entry ledger", "Reconciliation engine", "Built for millions of daily postings"],
+    body: "A double-entry ledger and reconciliation engine handling millions of daily postings." },
+  { n: "16", name: "Styllar", slug: "styllar", kind: "Marketplace", group: "Web 3", image: "/images/projects/styllar.jpg",
+    scope: ["Cross-chain marketplace", "On-chain royalties", "Batch listings", "High-volume settlement layer"],
+    body: "A cross-chain marketplace with on-chain royalties, batch listings and a settlement layer built for volume." },
+  { n: "17", name: "Sonr", slug: "sonr", kind: "Layer 1", group: "Web 3", image: "/images/projects/sonr.jpg",
+    scope: ["Protocol design", "Validator tooling", "An SDK that keeps app teams clear of consensus"],
+    body: "Protocol design, validator tooling and an SDK that lets application teams ship without touching consensus." },
+  { n: "18", name: "Formula E: High Voltage", slug: "formula-e-high-voltage", kind: "GameFi", group: "Web 3", image: "/images/projects/formula-e.jpg",
+    scope: ["Racing title", "Tokenised in-game assets", "In-game economy", "Custody layer players never see"],
+    body: "A racing title with tokenised assets, an in-game economy and a custody layer players never have to think about." },
 ];
 
 
@@ -358,6 +390,8 @@ export type CardItem = {
   url?: string;
   /** One line under the detail page's numbered list. */
   note?: string;
+  /** Products only: also show it in the home page "Selected work" carousel. */
+  selectedWork?: boolean;
   /** Industries only: slug of our own product built for this sector. */
   product?: string;
   /** Industries only: slug of a /work project built for this sector, shown as a link. */
@@ -530,7 +564,7 @@ export const cardGrids: {
         points: ["Leads and client follow-ups", "Bookings and packages", "Invoices, payments and dues", "Accounts and profit reports"],
       },
       {
-        title: "BashaScan", slug: "bashascan", category: "AI",
+        title: "BashaScan", slug: "bashascan", category: "AI", selectedWork: true,
         tag: "AI · Real Estate",
         url: "https://basha-scan.netlify.app/",
         body: "AI property search for Dhaka — describe the home you want and get matched as listings appear.",
