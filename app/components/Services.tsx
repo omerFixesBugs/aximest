@@ -7,14 +7,19 @@ import ServiceGlyph from "./ServiceGlyph";
 import ScrambleText from "./Scramble";
 import { ArrowRight } from "./Icons";
 import { useRevealGroup } from "../hooks/useReveal";
-import { serviceDetail, services } from "../lib/site";
+import { homeServices, serviceDetail, services } from "../lib/site";
 import styles from "./Services.module.css";
 
-/** The stacked cards pile up 4em apart, so the home page stops at six; /services lists all. */
-const SHOWN = 6;
+/** How many sub-services a card leads to: its own, or all of its linked services'. */
+const count = (href: string, links?: { href: string }[]) =>
+  (links ?? [{ href }]).reduce(
+    (n, l) => n + serviceDetail[services.find((s) => s.slug === l.href)!.id].items.length,
+    0,
+  );
 
 export default function Services() {
-  const shown = services.slice(0, SHOWN);
+  // seven cards: the stack pins each 4em below the last, and seven still fit a laptop screen
+  const shown = homeServices;
 
   const ref = useRevealGroup<HTMLElement>();
 
@@ -34,17 +39,17 @@ export default function Services() {
       >
         {shown.map((service, i) => (
           <li
-            key={service.id}
+            key={service.title}
             className={styles.item}
             style={{ ["--scroll-index" as string]: String(i) }}
           >
             <article className={styles.card}>
               <ScrambleText className={styles.index}>
-                {service.index}
+                {`S/${String(i + 1).padStart(3, "0")}`}
               </ScrambleText>
 
               <h3 className={styles.title}>
-                <Link href={service.slug} className={styles.titleLink}>
+                <Link href={service.href} className={styles.titleLink}>
                   <span className={styles.titleMask} data-reveal="mask">
                     <span>{service.title}</span>
                   </span>
@@ -58,17 +63,33 @@ export default function Services() {
 
                 <span data-reveal>
                   <Button
-                    href={service.slug}
+                    href={service.links ? "/services" : service.href}
                     icon={<ArrowRight />}
                     className={styles.button}
                   >
-                    {`Explore ${serviceDetail[service.id].items.length} Services`}
+                    {`Explore ${count(service.href, service.links)} Services`}
                   </Button>
                 </span>
+
+                {/* the combined card: one link per service it gathers */}
+                {service.links ? (
+                  <ul className={styles.links} data-reveal>
+                    {service.links.map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href}>
+                          {l.label}
+                          <span className={styles.linkArrow}>
+                            <ArrowRight />
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
 
               <Link
-                href={service.slug}
+                href={service.href}
                 className={styles.media}
                 tabIndex={-1}
                 aria-hidden="true"
@@ -82,16 +103,12 @@ export default function Services() {
         ))}
       </ol>
 
-      {services.length > SHOWN ? (
-        <div className={styles.all}>
-          <p>
-            {`Plus ${services.map((s) => s.title).slice(SHOWN).join(", ")}.`}
-          </p>
-          <Button href="/services" icon={<ArrowRight />}>
-            {`See all ${services.length} services`}
-          </Button>
-        </div>
-      ) : null}
+      <div className={styles.all}>
+        <p>Every service on one page, with what each one includes.</p>
+        <Button href="/services" icon={<ArrowRight />}>
+          {`See all ${services.length} services`}
+        </Button>
+      </div>
     </section>
   );
 }

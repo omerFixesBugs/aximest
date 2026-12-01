@@ -140,7 +140,25 @@
 
 .card:hover .glyph { transform: translateY(-0.5em) scale(1.03); }
 
-/* ---- after the six stacked cards: the rest, and the way to all of them ---- */
+/* the combined card's links, one per service */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--clamp-12);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.links a { display: inline-flex; align-items: center; gap: 8px; }
+.links a:hover { color: var(--red-500); }
+.linkArrow { display: flex; width: var(--clamp-12); height: var(--clamp-10); }
+
+/* ---- after the stacked cards: the way to all of them ---- */
 .all {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));

@@ -12,14 +12,18 @@ import styles from "./WorkTornado.module.css";
 const products = cardGrids.find((g) => g.id === "products")!;
 
 /**
- * Our own products first (the ones listed on /projects), then client work.
- * Products open their product page; client work opens /projects as before.
+ * Live work people can open: products flagged `selectedWork` (BashaScan),
+ * then every project with a live site (the websites and games). The other
+ * products already have the demo above; projects without a site stay on
+ * /projects. Each card opens its own page, which links on to the live site.
  */
 const work = [
   ...products.items
-    .filter((p) => p.category)
-    .map((p) => ({ name: p.title, kind: p.tag ?? p.category!, body: p.body, image: p.image, href: `${products.base}/${p.slug}` })),
-  ...projects.map((p) => ({ name: p.name, kind: p.kind, body: p.body, image: p.image, href: "/projects" })),
+    .filter((p) => p.selectedWork)
+    .map((p) => ({ name: p.title, kind: p.tag ?? p.category ?? "", body: p.body, image: p.image, href: `${products.base}/${p.slug}` })),
+  ...projects
+    .filter((p) => p.url)
+    .map((p) => ({ name: p.name, kind: p.kind, body: p.body, image: p.image, href: `/work/${p.slug}` })),
 ].map((w, i) => ({ ...w, n: String(i + 1).padStart(2, "0") }));
 
 const COUNT = `/${String(work.length).padStart(3, "0")}`;
