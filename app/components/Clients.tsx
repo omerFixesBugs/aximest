@@ -83,7 +83,7 @@ export default function Clients() {
   }, []);
 
   return (
-    <section className={styles.section} id="clients" ref={reveal}>
+    <section className={styles.section} id="engage" ref={reveal}>
       <SectionHead
         label="Our Clients"
         title="We engage with:"

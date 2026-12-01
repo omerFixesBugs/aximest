@@ -60,7 +60,7 @@ export default function DetailView({ gridId, index }: { gridId: string; index: n
               <>
                 <span className={styles.slash}>/</span>
                 <a href={item.url} target="_blank" rel="noopener" className={styles.explore}>
-                  Visit live site
+                  {grid.id === "products" ? "Visit live site" : "Visit website"}
                   <span className={styles.exploreIcon}>
                     <ArrowRight />
                   </span>
