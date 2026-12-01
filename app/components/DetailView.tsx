@@ -18,6 +18,9 @@ export default function DetailView({ gridId, index }: { gridId: string; index: n
   const item = grid.items[index];
   const n = String(index + 1).padStart(3, "0");
   const caps = useInView<HTMLOListElement>();
+  const product = item.product
+    ? cardGrids.find((g) => g.id === "products")!.items.find((p) => p.slug === item.product)
+    : undefined;
 
   return (
     <>
@@ -102,6 +105,15 @@ export default function DetailView({ gridId, index }: { gridId: string; index: n
           </ol>
 
           {item.note ? <p className={styles.intro}>{item.note}</p> : null}
+
+          {product ? (
+            <Link href={`/products/${product.slug}`} className={styles.explore} data-product>
+              See our product: {product.title}
+              <span className={styles.exploreIcon}>
+                <ArrowRight />
+              </span>
+            </Link>
+          ) : null}
         </div>
       </section>
 

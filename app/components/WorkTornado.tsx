@@ -6,8 +6,23 @@ import Button from "./Button";
 import Media from "./Media";
 import ScrambleText from "./Scramble";
 import { ArrowRight } from "./Icons";
-import { projects } from "../lib/site";
+import { cardGrids, projects } from "../lib/site";
 import styles from "./WorkTornado.module.css";
+
+const products = cardGrids.find((g) => g.id === "products")!;
+
+/**
+ * Our own products first (the ones listed on /projects), then client work.
+ * Products open their product page; client work opens /projects as before.
+ */
+const work = [
+  ...products.items
+    .filter((p) => p.category)
+    .map((p) => ({ name: p.title, kind: p.tag ?? p.category!, body: p.body, image: p.image, href: `${products.base}/${p.slug}` })),
+  ...projects.map((p) => ({ name: p.name, kind: p.kind, body: p.body, image: p.image, href: "/projects" })),
+].map((w, i) => ({ ...w, n: String(i + 1).padStart(2, "0") }));
+
+const COUNT = `/${String(work.length).padStart(3, "0")}`;
 
 /* ------------------------------------------------------------------
    Helix geometry. Each card sits ROTATION_ANGLE further around a
@@ -115,7 +130,7 @@ export default function WorkTornado() {
       return clamp(
         MIN_BATCHES,
         MAX_BATCHES,
-        Math.ceil((perSide * 2 + 1) / projects.length),
+        Math.ceil((perSide * 2 + 1) / work.length),
       );
     }
 
@@ -172,7 +187,7 @@ export default function WorkTornado() {
       return;
     }
 
-    const travel = projects.length - 1;
+    const travel = work.length - 1;
 
     const readScroll = () => {
       const rect = sectionEl.getBoundingClientRect();
@@ -314,7 +329,7 @@ export default function WorkTornado() {
     };
   }, [batches]);
 
-  const deck = Array.from({ length: batches }, () => projects).flat();
+  const deck = Array.from({ length: batches }, () => work).flat();
 
   return (
     <>
@@ -324,7 +339,7 @@ export default function WorkTornado() {
         className={styles.section}
         style={{
           height: `${
-            (1 + (projects.length - 1) * SCROLL_PER_CARD + HOLD + CLIMB) * 100
+            (1 + (work.length - 1) * SCROLL_PER_CARD + HOLD + CLIMB) * 100
           }svh`,
         }}
       >
@@ -335,14 +350,14 @@ export default function WorkTornado() {
               Selected Work
             </ScrambleText>
             <ScrambleText className={styles.count} delay={0.3}>
-              {`/00${projects.length}`}
+              {COUNT}
             </ScrambleText>
           </div>
 
           <h2 className={styles.title}>
-            Six problems.
+            Real problems.
             <br />
-            Six systems that hold.
+            Systems that hold.
           </h2>
 
           <p className={styles.note}>
@@ -359,7 +374,7 @@ export default function WorkTornado() {
             {deck.map((project, i) => {
               // The deck repeats to fill the stage; only the first pass is in
               // the accessibility tree, so each project is announced once.
-              const repeat = i >= projects.length;
+              const repeat = i >= work.length;
               return (
                 <div
                   key={i}
@@ -369,7 +384,7 @@ export default function WorkTornado() {
                 >
                   <article className={styles.cardInner}>
                     <figure className={styles.media}>
-                      <Media src={project.image} seed={i % projects.length} dark />
+                      <Media src={project.image} seed={i % work.length} dark />
                     </figure>
 
                     <div className={styles.body}>
@@ -382,7 +397,7 @@ export default function WorkTornado() {
                       <p className={styles.cardText}>{project.body}</p>
 
                       <Button
-                        href="/projects"
+                        href={project.href}
                         color="red"
                         icon={<ArrowRight />}
                         className={styles.cardCta}
@@ -405,15 +420,15 @@ export default function WorkTornado() {
         <div className={styles.head}>
           <span className={styles.slash}>/</span>
           <span className={styles.label}>Selected Work</span>
-          <span className={styles.count}>{`/00${projects.length}`}</span>
+          <span className={styles.count}>{COUNT}</span>
         </div>
 
-        <h2 className={styles.title}>Six problems. Six systems that hold.</h2>
+        <h2 className={styles.title}>Real problems. Systems that hold.</h2>
 
         <ul className={styles.grid}>
-          {projects.map((project, i) => (
+          {work.map((project, i) => (
             <li key={project.n}>
-              <Link href="/projects" className={styles.cardInner}>
+              <Link href={project.href} className={styles.cardInner}>
                 <figure className={styles.media}>
                   <Media src={project.image} seed={i} dark />
                 </figure>
