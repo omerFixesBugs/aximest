@@ -53,7 +53,7 @@ export default function School({ on, view, toast }: DemoProps) {
               <Rows
                 items={due}
                 keyOf={(f) => f.id}
-                cols="2fr 1fr 6em"
+                cols="2fr 1fr auto"
                 cells={(f) => [f.student, taka(f.amount), <Btn key="p" onClick={() => pay(f.id)}>Mark as paid</Btn>]}
                 empty="Every fee is paid."
               />
@@ -63,7 +63,7 @@ export default function School({ on, view, toast }: DemoProps) {
               <Rows
                 items={fees.filter((f) => f.paid)}
                 keyOf={(f) => f.id}
-                cols="2fr 1fr 4em"
+                cols="2fr 1fr auto"
                 cells={(f) => [f.student, taka(f.amount), <Badge key="m" tone="good">{f.method}</Badge>]}
               />
             </div>
@@ -81,7 +81,7 @@ export default function School({ on, view, toast }: DemoProps) {
             items={STUDENTS.filter((s) => (cls === "All classes" || s.cls === cls) && matches(q, s.name, s.guardian))}
             keyOf={(s) => s.name}
             label={(s) => `Open profile: ${s.name}`}
-            cols="3em 2fr 1fr 1.4fr 6em"
+            cols="3em 2fr 1fr 1.4fr auto"
             head={["Roll", "Name", "Class", "Guardian", "Fees"]}
             cells={(s) => {
               const owes = fees.some((f) => f.student === s.name && !f.paid);
@@ -100,7 +100,7 @@ export default function School({ on, view, toast }: DemoProps) {
           <Rows
             items={fees.filter((f) => feeShow === "All" || f.paid === (feeShow === "Paid"))}
             keyOf={(f) => f.id}
-            cols="1.6fr 1fr 1.6fr 1fr 8em"
+            cols="1.6fr 1fr 1.6fr 1fr auto"
             head={["Student", "Class", "For", "Amount", "Status"]}
             cells={(f) => [
               f.student,
@@ -147,7 +147,7 @@ export default function School({ on, view, toast }: DemoProps) {
           <Rows
             items={names}
             keyOf={(n) => n}
-            cols="2fr 1fr 7em"
+            cols="2fr 1fr auto"
             head={["Class 8, section A", "Device", ""]}
             cells={(n) => [
               n,
@@ -189,7 +189,7 @@ export default function School({ on, view, toast }: DemoProps) {
           <Rows
             items={SUBJECTS.map((s, i) => ({ s, m: MARKS[sheet][i] }))}
             keyOf={(r) => r.s}
-            cols="2fr 3em 3em"
+            cols="2fr 3em auto"
             head={["Subject", "Marks", "Grade"]}
             cells={(r) => [r.s, r.m, grade(r.m)[1]]}
           />

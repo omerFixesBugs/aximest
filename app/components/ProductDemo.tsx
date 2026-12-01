@@ -7,6 +7,7 @@ import {
 } from "react";
 import type { DemoProps } from "./demos/kit";
 import { cardGrids } from "../lib/site";
+import ScrambleText from "./Scramble";
 import { ArrowRight, ArrowUpRight } from "./Icons";
 import styles from "./ProductDemo.module.css";
 
@@ -251,7 +252,9 @@ export default function ProductDemo({ only }: { only?: number }) {
             <i />
             <i />
           </span>
-          <span className={styles.url}>{SCREENS[active].url}</span>
+          <ScrambleText key={SCREENS[active].url} className={styles.url}>
+            {SCREENS[active].url}
+          </ScrambleText>
           {SCREENS[active].nav.length ? (
             <button
               type="button"
@@ -283,36 +286,56 @@ export default function ProductDemo({ only }: { only?: number }) {
       </div>
 
       {/* home page: what the product is and what to try, beside the window */}
-      {only === undefined ? <About index={active} /> : null}
+      {only === undefined ? <About key={active} index={active} /> : null}
       </div>
     </div>
   );
 }
 
+/**
+ * The panel beside the window. It is keyed by product, so every switch plays
+ * the site's own entrances again: mono labels scramble, the name rises out of
+ * its mask, the copy fades up and the features slide in with their rules
+ * drawing across, a beat apart.
+ */
 function About({ index }: { index: number }) {
   const p = PRODUCTS[index];
+  const [shown, setShown] = useState(false);
+  // a frame after mount, so the transitions run from their hidden state
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setShown(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  const d = (n: number) => ({ ["--d" as string]: `${n * 0.08}s` });
+
   return (
-    <aside className={styles.about} aria-label={`About ${p.title}`}>
+    <aside className={styles.about} data-in={shown || undefined} aria-label={`About ${p.title}`}>
       <p className={styles.aboutCode}>
-        <span>{`PRD ${String(index + 1).padStart(3, "0")}`}</span>
-        {p.tag ? <span>{p.tag}</span> : null}
+        <ScrambleText>{`PRD ${String(index + 1).padStart(3, "0")}`}</ScrambleText>
+        {p.tag ? <ScrambleText delay={0.1}>{p.tag}</ScrambleText> : null}
       </p>
-      <h3 className={styles.aboutTitle}>{p.title}</h3>
-      <p className={styles.aboutLead}>{p.headline ?? p.body}</p>
-      <p className={styles.aboutBody}>{p.intro}</p>
+      <h3 className={styles.aboutTitle}>
+        <span>{p.title}</span>
+      </h3>
+      <p className={styles.aboutLead} data-rise style={d(2)}>
+        {p.headline ?? p.body}
+      </p>
+      <p className={styles.aboutBody} data-rise style={d(3)}>
+        {p.intro}
+      </p>
       <ol className={styles.aboutPoints}>
         {p.points.map((point, i) => (
-          <li key={point}>
-            <span>{String(i + 1).padStart(2, "0")}</span>
+          <li key={point} style={d(4 + i)}>
+            <ScrambleText delay={0.3 + i * 0.08}>{String(i + 1).padStart(2, "0")}</ScrambleText>
             {point}
           </li>
         ))}
       </ol>
-      <p className={styles.aboutHint}>
-        <b>Try it</b>
+      <p className={styles.aboutHint} data-rise style={d(8)}>
+        <ScrambleText delay={0.5}>Try it</ScrambleText>
         {SCREENS[index].hint}
       </p>
-      <div className={styles.aboutLinks}>
+      <div className={styles.aboutLinks} data-rise style={d(9)}>
         <Link href={`/products/${p.slug}`}>
           Explore {p.title}
           <span className={styles.aboutIcon}>
