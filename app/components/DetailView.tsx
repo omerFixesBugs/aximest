@@ -35,13 +35,14 @@ export default function DetailView({ gridId, index }: { gridId: string; index: n
           <div className={styles.heroLabel}>
             <ScrambleText>{`${grid.code} ${n}`}</ScrambleText>
             <ScrambleText delay={0.1}>{item.title}</ScrambleText>
+            {item.tag ? <ScrambleText delay={0.15}>{item.tag}</ScrambleText> : null}
           </div>
 
-          <h1 className={styles.statement}>{item.body}</h1>
+          <h1 className={styles.statement}>{item.headline ?? item.body}</h1>
 
           <p className={styles.intro}>{item.intro}</p>
 
-          <div className={styles.heroFoot}>
+          <div className={styles.heroFoot} data-live={item.url ? true : undefined}>
             <Button href="/contact" icon={<ArrowRight />} className={styles.heroCta}>
               Let&apos;s Talk
             </Button>
@@ -52,6 +53,17 @@ export default function DetailView({ gridId, index }: { gridId: string; index: n
                 <ArrowDown />
               </span>
             </a>
+            {item.url ? (
+              <>
+                <span className={styles.slash}>/</span>
+                <a href={item.url} target="_blank" rel="noopener" className={styles.explore}>
+                  Visit live site
+                  <span className={styles.exploreIcon}>
+                    <ArrowRight />
+                  </span>
+                </a>
+              </>
+            ) : null}
           </div>
         </div>
 
@@ -88,6 +100,8 @@ export default function DetailView({ gridId, index }: { gridId: string; index: n
               </li>
             ))}
           </ol>
+
+          {item.note ? <p className={styles.intro}>{item.note}</p> : null}
         </div>
       </section>
 

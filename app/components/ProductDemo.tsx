@@ -460,6 +460,99 @@ function Inbox({ on }: { on: boolean }) {
   );
 }
 
+/* ---------------- PRD005-008: static first screens ---------------- */
+// ponytail: one static screen each until PART 2 gives them interactive demos.
+
+type Row = { name: string; value: string; change: string };
+
+function Simple({ on, kpis, title, rows }: { on: boolean; kpis: Kpi[]; title: string; rows: Row[] }) {
+  return (
+    <>
+      <Kpis on={on} items={kpis} />
+      <div className={styles.panel}>
+        <span className={styles.panelTitle}>{title}</span>
+        <ul className={styles.table}>
+          {rows.map((r) => (
+            <li key={r.name}>
+              <span>{r.name}</span>
+              <b>{r.value}</b>
+              <em data-down={r.change.startsWith("-") || undefined}>{r.change}</em>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  );
+}
+
+const One = ({ on }: { on: boolean }) => (
+  <Simple
+    on={on}
+    kpis={[
+      { label: "Today's sales", to: 184500, prefix: "৳", note: "3 outlets" },
+      { label: "Items sold", to: 412, note: "Today" },
+      { label: "Low-stock items", to: 9, note: "Reorder suggested" },
+    ]}
+    title="Sales by outlet, today"
+    rows={[
+      { name: "Dhanmondi", value: "৳72,300", change: "+14%" },
+      { name: "Uttara", value: "৳61,900", change: "+6%" },
+      { name: "Mirpur", value: "৳50,300", change: "-2%" },
+    ]}
+  />
+);
+
+const School = ({ on }: { on: boolean }) => (
+  <Simple
+    on={on}
+    kpis={[
+      { label: "Total students", to: 1240, note: "Class 1 to 10" },
+      { label: "Fees collected", to: 865000, prefix: "৳", note: "This month" },
+      { label: "Attendance today", to: 94, suffix: "%", note: "Card and fingerprint" },
+    ]}
+    title="Fees by class, this month"
+    rows={[
+      { name: "Class 10", value: "৳148,000", change: "96% paid" },
+      { name: "Class 9", value: "৳131,500", change: "91% paid" },
+      { name: "Class 8", value: "৳119,000", change: "88% paid" },
+    ]}
+  />
+);
+
+const Travel = ({ on }: { on: boolean }) => (
+  <Simple
+    on={on}
+    kpis={[
+      { label: "New leads", to: 38, note: "This week" },
+      { label: "Confirmed bookings", to: 21, note: "This month" },
+      { label: "Outstanding dues", to: 412000, prefix: "৳", note: "6 invoices" },
+    ]}
+    title="Upcoming bookings"
+    rows={[
+      { name: "Cox's Bazar, 3 nights", value: "৳54,000", change: "Paid" },
+      { name: "Bangkok package, 5 days", value: "৳212,000", change: "-৳80,000 due" },
+      { name: "Sylhet tea tour", value: "৳36,500", change: "Paid" },
+    ]}
+  />
+);
+
+const Basha = ({ on }: { on: boolean }) => (
+  <Simple
+    on={on}
+    kpis={[
+      { label: "New listings scanned", to: 640, note: "Today, Dhaka" },
+      { label: "Matches for your brief", to: 7, note: "Ranked by fit" },
+      { label: "Best fit score", to: 92, suffix: "%", note: "3 bed, Bashundhara" },
+    ]}
+    title="Your matches"
+    rows={[
+      { name: "3 bed, Bashundhara R/A", value: "৳38,000/mo", change: "92% fit" },
+      { name: "3 bed, Banani", value: "৳45,000/mo", change: "87% fit" },
+      { name: "2 bed, Mohammadpur", value: "৳24,000/mo", change: "81% fit" },
+    ]}
+  />
+);
+
 /* ---------------- the window ---------------- */
 
 const SCREENS = [
@@ -490,6 +583,26 @@ const SCREENS = [
     url: "inbox.demo.aximest.app/support",
     nav: ["Support", "Sales", "Billing", "Escalated", "Rules", "Analytics"],
   },
+  {
+    Screen: One,
+    url: "one.demo.aximest.app/dashboard",
+    nav: ["Dashboard", "POS / Sell", "Inventory", "Outlets", "Suppliers", "Reports"],
+  },
+  {
+    Screen: School,
+    url: "school.demo.aximest.app/overview",
+    nav: ["Overview", "Students", "Fees", "Exams", "Attendance"],
+  },
+  {
+    Screen: Travel,
+    url: "travel.demo.aximest.app/overview",
+    nav: ["Overview", "Leads", "Bookings", "Accounts"],
+  },
+  {
+    Screen: Basha,
+    url: "bashascan.demo.aximest.app/matches",
+    nav: ["Matches", "My brief", "Alerts", "Saved"],
+  },
 ];
 
 /**
@@ -503,6 +616,16 @@ export default function ProductDemo({ only }: { only?: number }) {
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(only ?? 0);
   const count = Math.min(PRODUCTS.length, SCREENS.length);
+  const tabs = useRef<HTMLDivElement>(null);
+
+  // the tab bar scrolls sideways when the tabs don't fit; keep the active one in view
+  useEffect(() => {
+    const bar = tabs.current;
+    const tab = bar?.children[active] as HTMLElement | undefined;
+    if (!bar || !tab || bar.scrollWidth <= bar.clientWidth) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    bar.scrollTo({ left: tab.offsetLeft, behavior: still ? "auto" : "smooth" });
+  }, [active]);
 
   // the slideshow starts the first time the window scrolls into view
   useEffect(() => {
@@ -537,7 +660,7 @@ export default function ProductDemo({ only }: { only?: number }) {
       </p>
 
       {only === undefined ? (
-        <div className={styles.tabs} role="tablist" aria-label="Product demos">
+        <div className={styles.tabs} ref={tabs} role="tablist" aria-label="Product demos">
           {PRODUCTS.slice(0, count).map((p, i) => (
             <button
               key={p.title}
