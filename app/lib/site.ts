@@ -233,6 +233,14 @@ export type CardItem = {
   /** What we build or cover, listed on the detail page. */
   points: string[];
   image?: string;
+  /** Detail page H1, when it should differ from the card text in `body`. */
+  headline?: string;
+  /** Short sector label shown in the detail page hero. */
+  tag?: string;
+  /** Live site, linked from the detail page hero. */
+  url?: string;
+  /** One line under the detail page's numbered list. */
+  note?: string;
 };
 
 /** The three card grids that follow the testimonial on the home page. */
@@ -357,6 +365,43 @@ export const cardGrids: {
         body: "Support email sorted, routed and answered by AI.",
         intro: "An AI agent that works your support inbox. It reads every email, tags it, answers the routine ones and drafts replies for the rest, so customers hear back in minutes instead of hours.",
         points: ["Reads and tags every incoming email", "Answers routine questions on its own", "Drafts replies for your team to approve", "Routes sales and urgent emails to the right person"],
+      },
+      {
+        title: "Aximest One", slug: "aximest-one",
+        tag: "Retail & Business Software",
+        url: "https://aximestone.com",
+        body: "POS, inventory, outlets and accounts for retail businesses — one system, every shop type.",
+        headline: "Run every outlet, sale and stock count from one place.",
+        intro: "An all-in-one business system for shops and retail brands: POS billing, multi-outlet inventory, suppliers, expenses, staff and owner accounting — built in Bangladesh, for any shop type.",
+        points: ["POS billing, barcodes and receipts", "Multi-outlet inventory and stock transfers", "Suppliers, purchase orders and expenses", "Staff, salaries and owner reports"],
+      },
+      {
+        title: "Jantrik School", slug: "jantrik-school",
+        tag: "Education Software",
+        // TODO(Omer): add `url` once Jantrik School has a live site.
+        body: "Modular management software for schools, madrasas and coaching centres in Bangladesh.",
+        headline: "One system for every kind of institute.",
+        intro: "Management software for schools, madrasas (Qawmi and Aliya), coaching centres and English-medium institutes in Bangladesh — each institute sets up its own fees, exams and marksheets.",
+        points: ["Students, admissions and classes", "Fees with online bKash / Nagad payments", "Exams, results and marksheets", "Attendance with card, fingerprint or face devices"],
+        note: "AI Tutor — coming soon.",
+      },
+      {
+        // TODO(Omer): confirm the product name and slug; add `url` once it has a live site.
+        title: "Travel CRM", slug: "travel-crm",
+        tag: "Travel & Tourism Software",
+        body: "CRM and accounts software built for tours and travel companies.",
+        headline: "Clients, bookings and accounts for travel agencies.",
+        intro: "A CRM and accounting system for tours and travel companies — track leads, follow up with clients, manage bookings and keep every payment and due in one place.",
+        points: ["Leads and client follow-ups", "Bookings and packages", "Invoices, payments and dues", "Accounts and profit reports"],
+      },
+      {
+        title: "BashaScan", slug: "bashascan",
+        tag: "AI · Real Estate",
+        url: "https://basha-scan.netlify.app/",
+        body: "AI property search for Dhaka — describe the home you want and get matched as listings appear.",
+        headline: "Describe your home once. AI keeps looking.",
+        intro: "AI property search for Bangladesh, starting with Dhaka. Describe the flat you want in English or Bangla — BashaScan checks new listings daily and alerts you when one fits.",
+        points: ["Plain-language search briefs in English or Bangla", "Daily scan of Dhaka listings", "Fit score with reasons for every match", "Ranked by fit — never by paid placement"],
       },
     ],
   },

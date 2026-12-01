@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import DetailView from "../components/DetailView";
-import { cardGrids } from "./site";
+import { cardGrids, site } from "./site";
 
 type Params = { slug: string };
 type Props = { params: Promise<Params> };
@@ -21,7 +21,21 @@ export function detailRoute(gridId: string) {
       const index = find((await params).slug);
       if (index < 0) return {};
       const item = grid.items[index];
-      return { title: `${item.title} — ${grid.label}`, description: item.intro };
+      const title = `${item.title} — ${grid.label}`;
+      // openGraph/twitter replace the layout's objects whole, so repeat the shared fields
+      return {
+        title,
+        description: item.intro,
+        openGraph: {
+          title: `${title} — ${site.name}`,
+          description: item.intro,
+          url: `${grid.base}/${item.slug}`,
+          siteName: site.name,
+          locale: "en_US",
+          type: "website",
+        },
+        twitter: { card: "summary_large_image", title: `${title} — ${site.name}`, description: item.intro },
+      };
     },
 
     async Page({ params }: Props) {

@@ -45,7 +45,8 @@
 
 .heroLabel {
   display: grid;
-  grid-template-columns: var(--clamp-120) 1fr;
+  /* third column: a product's sector tag, empty elsewhere */
+  grid-template-columns: var(--clamp-120) 1fr auto;
   width: 100%;
   padding-bottom: var(--clamp-12);
   border-bottom: var(--border);
@@ -79,6 +80,14 @@
   margin-top: auto;
   padding-top: var(--clamp-from-80-52);
 }
+
+/* products with a live site add a third link: size every cell to its content */
+.heroFoot[data-live] {
+  grid-template-columns: max(220px, 15.28vw) repeat(4, auto);
+  justify-content: start;
+}
+
+.heroFoot[data-live] .explore { gap: var(--clamp-12); }
 
 .heroCta { width: 100%; }
 
@@ -263,7 +272,8 @@
   .back { grid-column: 1; justify-self: start; }
   .heroMain, .heroMedia, .bodyLabel, .bodyMain { grid-column: 1; }
   .heroMedia { grid-row: auto; }
-  .heroFoot { grid-template-columns: 1fr; }
+  .heroFoot, .heroFoot[data-live] { grid-template-columns: 1fr; }
+  .heroLabel > :nth-child(3) { grid-column: 1 / -1; margin-top: 6px; }
   .bodyLabel { grid-template-columns: auto auto 1fr; gap: var(--clamp-12); }
 }
 
