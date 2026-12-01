@@ -21,9 +21,11 @@
   letter-spacing: 0.02em;
 }
 
+/* one line: each item as wide as its name, spread across the row */
 .list {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(6, auto);
+  justify-content: space-between;
   gap: var(--grid-gutter);
   margin: 0;
   padding: 0;
@@ -48,6 +50,7 @@
   font-size: max(16px, 1.25vw);
   line-height: 1.1;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .arrow {
@@ -64,13 +67,14 @@
 .item:focus-visible .arrow { opacity: 1; transform: none; }
 
 @media (max-width: 1199px) {
-  .list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .list { grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: stretch; }
 }
 
 @media (max-width: 699px) {
   .strip { grid-template-columns: 1fr; gap: var(--clamp-12); }
   .list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--clamp-16); row-gap: 0; }
   .arrow { opacity: 1; transform: none; }
+  .name { white-space: normal; }
 }
 
 @media (prefers-reduced-motion: reduce) {

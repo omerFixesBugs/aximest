@@ -4,9 +4,9 @@
   z-index: 2;
   display: flex;
   flex-direction: column;
-  /* one viewport; the app window takes the slack and runs off the bottom */
-  height: 100svh;
-  min-height: 640px;
+  /* at least one viewport, and taller when a short, wide screen can't fit the
+     headline, the before/after diagram and the "What we build" strip */
+  min-height: max(100svh, 640px);
   /* clears the header card, which is taller than its bar */
   padding: calc(var(--clamp-140) + var(--clamp-16)) var(--grid-margin) 0;
   background: var(--red-500);
@@ -97,8 +97,8 @@
 /* ---- the flow: scattered tools in, one system, results out ---- */
 .flow {
   position: relative;
-  flex: 1;
-  min-height: 0;
+  /* takes the spare height, but never less than its own content */
+  flex: 1 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
   column-gap: clamp(48px, 9vw, 180px);
@@ -341,6 +341,17 @@
 }
 .core[data-phase="box"] .markPulse,
 .core[data-phase="box"] .coreLabel { opacity: 0; transition: opacity 0.15s linear; }
+
+/* short, wide screens (laptops): tighten the diagram so the headline, the
+   before/after flow and the "What we build" strip all fit in the first screen */
+@media (min-width: 1000px) and (max-height: 960px) {
+  .intro { padding: var(--clamp-24) 0; }
+  .core { --mark-h: clamp(110px, min(15vw, 21svh), 240px); }
+  .col { gap: 8px; }
+  .col ul { gap: 6px; }
+  .col li { padding: 7px 12px; }
+  .flow { padding-bottom: var(--clamp-16); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .hero *, .hero *::before { transition: none !important; animation: none !important; }
