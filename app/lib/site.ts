@@ -565,6 +565,7 @@ export const cardGrids: {
       },
       {
         title: "BashaScan", slug: "bashascan", category: "AI", selectedWork: true,
+        image: "/images/products/bashascan.webp",
         tag: "AI · Real Estate",
         url: "https://basha-scan.netlify.app/",
         body: "AI property search for Dhaka — describe the home you want and get matched as listings appear.",
