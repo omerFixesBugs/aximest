@@ -360,3 +360,192 @@
   .typing { display: none; }
   .ticket { opacity: 0; }
 }
+
+/* ---- Websites: a page builds itself, block by block ---- */
+.site {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+  height: 100%;
+}
+
+.site > span,
+.siteTiles span {
+  display: block;
+  border-radius: 0.3em;
+  background: var(--grey-200);
+  animation: build 6s var(--ease-power3-out) infinite;
+  animation-delay: calc(var(--i) * 0.25s);
+}
+
+.siteNav { height: 1em; }
+.siteHead { width: 70%; height: 1.6em; background: var(--ink) !important; }
+.siteLine { width: 50%; height: 0.8em; }
+.siteBtn { width: 6em; height: 1.6em; background: var(--accent) !important; }
+
+.siteTiles {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6em;
+}
+
+@keyframes build {
+  0% { opacity: 0; transform: translateY(0.6em); }
+  10%, 88% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+
+/* ---- Mobile apps: a phone with rows sliding in ---- */
+.phoneStage { display: grid; place-items: center; height: 100%; }
+
+.phone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  height: 100%;
+  aspect-ratio: 9 / 16;
+  padding: 1em 0.7em 3em;
+  border: 0.35em solid var(--ink);
+  border-radius: 1.4em;
+}
+
+.appRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  animation: build 6s var(--ease-power3-out) infinite;
+  animation-delay: calc(var(--i) * 0.3s);
+}
+
+.appRow i { flex: none; width: 1.6em; height: 1.6em; border-radius: 0.4em; background: var(--grey-300); }
+.appRow:first-child i { background: var(--accent); }
+.appRow b { flex: 1; height: 0.7em; border-radius: 0.3em; background: var(--grey-200); }
+
+.tabs {
+  position: absolute;
+  left: 0.7em;
+  right: 0.7em;
+  bottom: 0.8em;
+  display: flex;
+  justify-content: space-between;
+}
+
+.tabs i { width: 1em; height: 1em; border-radius: 0.25em; background: var(--grey-300); }
+
+.tabs em {
+  position: absolute;
+  left: 0.35em;
+  bottom: -0.6em;
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: tab 6s steps(1) infinite;
+}
+
+/* under each of the three tabs in turn, wherever the phone's width puts them */
+@keyframes tab {
+  0% { left: 0.35em; }
+  33% { left: calc(50% - 0.15em); }
+  66% { left: calc(100% - 0.65em); }
+}
+
+/* ---- Games: hop across the platforms, grab the coins ----
+   Positions are percentages of the scene, so it holds at any window size. */
+.game { position: relative; height: 100%; }
+
+.platform {
+  position: absolute;
+  bottom: calc(8% + var(--i) * 22%);
+  left: calc(4% + var(--i) * 34%);
+  width: 26%;
+  height: 7%;
+  border-radius: 0.3em;
+  background: var(--ink);
+}
+
+.coin {
+  position: absolute;
+  bottom: calc(8% + (var(--i) + 1) * 22% + 22%);
+  left: calc(4% + (var(--i) + 1) * 34% + 10%);
+  width: 6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: coin 4.5s linear infinite;
+  animation-delay: calc(var(--i) * 1.5s + 1s);
+}
+
+@keyframes coin {
+  0%, 30% { opacity: 1; transform: none; }
+  36% { opacity: 0; transform: translateY(-50%) scale(1.4); }
+  95% { opacity: 0; transform: none; }
+  100% { opacity: 1; }
+}
+
+.player {
+  position: absolute;
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 0.3em;
+  background: var(--accent);
+  border: 0.2em solid var(--ink);
+  animation: hop 4.5s var(--ease-power2-out) infinite;
+}
+
+/* stands on each platform in turn: bottom = platform top, left = its middle */
+@keyframes hop {
+  0%, 10% { left: 12%; bottom: 15%; }
+  22% { left: 30%; bottom: 52%; }
+  33%, 43% { left: 46%; bottom: 37%; }
+  55% { left: 64%; bottom: 74%; }
+  66%, 88% { left: 80%; bottom: 59%; }
+  100% { left: 12%; bottom: 15%; }
+}
+
+/* ---- SEO: your business climbs from fourth to first ---- */
+.serp { display: flex; flex-direction: column; gap: 1em; height: 100%; }
+
+.query {
+  padding: 0.7em 1em;
+  border: 1px solid var(--grey-300);
+  border-radius: 2em;
+  color: var(--grey-900);
+}
+
+.results { position: relative; flex: 1; }
+
+.result {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--i) * 2.6em);
+  height: 2em;
+  border-radius: 0.4em;
+  background: var(--grey-200);
+  animation: drop 6s var(--ease-power3-out) infinite;
+}
+
+.result[data-you] {
+  --i: 3;
+  display: flex;
+  align-items: center;
+  padding: 0 1em;
+  background: var(--accent);
+  color: var(--ink);
+  animation-name: climb;
+}
+
+@keyframes drop {
+  0%, 30% { transform: none; }
+  45%, 90% { transform: translateY(2.6em); }
+  100% { transform: none; }
+}
+
+@keyframes climb {
+  0%, 30% { transform: none; }
+  45%, 90% { transform: translateY(-7.8em); }
+  100% { transform: none; }
+}

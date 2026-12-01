@@ -140,6 +140,27 @@
 
 .card:hover .glyph { transform: translateY(-0.5em) scale(1.03); }
 
+/* ---- after the six stacked cards: the rest, and the way to all of them ---- */
+.all {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  align-items: center;
+  margin: 0 var(--grid-margin);
+  padding: var(--clamp-from-52-32) 0 var(--clamp-from-80-52);
+  border-top: var(--border);
+}
+
+.all p {
+  grid-column: 4 / 10;
+  margin: 0;
+  font-size: var(--clamp-16);
+  line-height: 1.3;
+  color: var(--grey-900);
+}
+
+.all > :last-child { grid-column: 10 / 13; justify-self: end; }
+
 /* ---- mobile: drop the stacking, stack normally ---- */
 @media (max-width: 899px) {
   .list {
@@ -168,4 +189,7 @@
 
   .content { row-gap: var(--clamp-24); padding-top: 0; height: auto; }
   .media { min-height: var(--clamp-250); }
+
+  .all { grid-template-columns: 1fr; row-gap: var(--clamp-24); }
+  .all p, .all > :last-child { grid-column: auto; justify-self: start; }
 }

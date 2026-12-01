@@ -110,6 +110,80 @@ export default function ServiceGlyph({ id }: { id: string }) {
         </Window>
       );
 
+    case "websites":
+      // a page building itself: nav, headline, button, then the products
+      return (
+        <Window title="yourshop.com">
+          <div className={styles.site}>
+            <span className={styles.siteNav} style={i(0)} />
+            <span className={styles.siteHead} style={i(1)} />
+            <span className={styles.siteLine} style={i(2)} />
+            <span className={styles.siteBtn} style={i(3)} />
+            <div className={styles.siteTiles}>
+              <span style={i(4)} />
+              <span style={i(5)} />
+              <span style={i(6)} />
+            </div>
+          </div>
+        </Window>
+      );
+
+    case "mobile-apps":
+      // a phone: list rows slide in, the tab bar's active dot moves along
+      return (
+        <Window title="app">
+          <div className={styles.phoneStage}>
+            <div className={styles.phone}>
+              {[0, 1, 2, 3].map((n) => (
+                <span key={n} className={styles.appRow} style={i(n)}>
+                  <i />
+                  <b />
+                </span>
+              ))}
+              <span className={styles.tabs}>
+                <i />
+                <i />
+                <i />
+                <em />
+              </span>
+            </div>
+          </div>
+        </Window>
+      );
+
+    case "games":
+      // a player hops across platforms, picking up coins
+      return (
+        <Window title="level 1">
+          <div className={styles.game}>
+            <span className={styles.platform} style={i(0)} />
+            <span className={styles.platform} style={i(1)} />
+            <span className={styles.platform} style={i(2)} />
+            <span className={styles.coin} style={i(0)} />
+            <span className={styles.coin} style={i(1)} />
+            <span className={styles.player} />
+          </div>
+        </Window>
+      );
+
+    case "seo-marketing":
+      // a search where your business climbs from fourth to first
+      return (
+        <Window title="search">
+          <div className={styles.serp}>
+            <span className={styles.query}>shoe shop near me</span>
+            <div className={styles.results}>
+              {[0, 1, 2].map((n) => (
+                <span key={n} className={styles.result} style={i(n)} />
+              ))}
+              <span className={styles.result} data-you>
+                Your shop
+              </span>
+            </div>
+          </div>
+        </Window>
+      );
+
     default:
       // blockchain: a conveyor of linked blocks. Two copies of the same four,
       // marched four slots, so the loop restarts without a jump.

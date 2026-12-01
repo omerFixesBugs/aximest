@@ -10,7 +10,12 @@ import { useRevealGroup } from "../hooks/useReveal";
 import { serviceDetail, services } from "../lib/site";
 import styles from "./Services.module.css";
 
+/** The stacked cards pile up 4em apart, so the home page stops at six; /services lists all. */
+const SHOWN = 6;
+
 export default function Services() {
+  const shown = services.slice(0, SHOWN);
+
   const ref = useRevealGroup<HTMLElement>();
 
   return (
@@ -18,16 +23,16 @@ export default function Services() {
       <SectionHead
         label="Services"
         title="Tech stacks for a rapidly evolving world:"
-        count={`/00${services.length}`}
+        count={`/${String(services.length).padStart(3, "0")}`}
       />
 
       {/* Stacked list: every card pins at the top and is nudged down by its
           own index, so the headers pile up one under the next. */}
       <ol
         className={styles.list}
-        style={{ ["--total-items" as string]: String(services.length) }}
+        style={{ ["--total-items" as string]: String(shown.length) }}
       >
-        {services.map((service, i) => (
+        {shown.map((service, i) => (
           <li
             key={service.id}
             className={styles.item}
@@ -76,6 +81,17 @@ export default function Services() {
           </li>
         ))}
       </ol>
+
+      {services.length > SHOWN ? (
+        <div className={styles.all}>
+          <p>
+            {`Plus ${services.map((s) => s.title).slice(SHOWN).join(", ")}.`}
+          </p>
+          <Button href="/services" icon={<ArrowRight />}>
+            {`See all ${services.length} services`}
+          </Button>
+        </div>
+      ) : null}
     </section>
   );
 }
