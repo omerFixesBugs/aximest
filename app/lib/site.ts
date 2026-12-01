@@ -200,7 +200,20 @@ export const nav = [
    Inner pages
    --------------------------------------------------------------- */
 
-export const projects = [
+/**
+ * Categories on /projects, in filter order. A category with no projects is
+ * hidden, so a new one shows up as soon as its first project is added.
+ */
+export const projectCategories = [
+  "Business Software", "Websites", "Mobile Apps", "AI", "Games", "Web 3",
+] as const;
+export type ProjectCategory = (typeof projectCategories)[number];
+
+/** Client work: /projects, the home page Clients cards and /work/{slug}. */
+export const projects: {
+  n: string; name: string; slug: string; kind: string; group: ProjectCategory;
+  image: string; scope: string[]; body: string;
+}[] = [
   { n: "01", name: "Styllar", slug: "styllar", kind: "Marketplace", group: "Web 3", image: "/images/projects/styllar.jpg",
     scope: ["Cross-chain marketplace", "On-chain royalties", "Batch listings", "High-volume settlement layer"],
     body: "A cross-chain marketplace with on-chain royalties, batch listings and a settlement layer built for volume." },
@@ -210,18 +223,17 @@ export const projects = [
   { n: "03", name: "Formula E: High Voltage", slug: "formula-e-high-voltage", kind: "GameFi", group: "Web 3", image: "/images/projects/formula-e.jpg",
     scope: ["Racing title", "Tokenised in-game assets", "In-game economy", "Custody layer players never see"],
     body: "A racing title with tokenised assets, an in-game economy and a custody layer players never have to think about." },
-  { n: "04", name: "Northbound Health", slug: "northbound-health", kind: "Platform", group: "Web 2", image: "/images/projects/northbound-health.jpg",
+  { n: "04", name: "Northbound Health", slug: "northbound-health", kind: "Platform", group: "Business Software", image: "/images/projects/northbound-health.jpg",
     scope: ["Patient scheduling", "Health records", "Billing", "HIPAA-compliant platform"],
     body: "A HIPAA-compliant care platform: scheduling, records and billing consolidated into one operational system." },
-  { n: "05", name: "Cargoline", slug: "cargoline", kind: "Logistics", group: "Web 2", image: "/images/projects/cargoline.jpg",
+  { n: "05", name: "Cargoline", slug: "cargoline", kind: "Logistics", group: "Business Software", image: "/images/projects/cargoline.jpg",
     scope: ["Fleet telemetry", "Route optimisation", "Dispatch console", "Replaced a decade of spreadsheets"],
     body: "Fleet telemetry, route optimisation and a dispatch console replacing a decade of spreadsheets." },
-  { n: "06", name: "Ledgerbase", slug: "ledgerbase", kind: "Fintech", group: "Web 2", image: "/images/projects/ledgerbase.jpg",
+  { n: "06", name: "Ledgerbase", slug: "ledgerbase", kind: "Fintech", group: "Business Software", image: "/images/projects/ledgerbase.jpg",
     scope: ["Double-entry ledger", "Reconciliation engine", "Built for millions of daily postings"],
     body: "A double-entry ledger and reconciliation engine handling millions of daily postings." },
 ];
 
-export const projectGroups = ["Web 3", "Web 2"];
 
 /** A card on the home page, and the detail page its Explore opens. */
 export type CardItem = {
@@ -241,6 +253,8 @@ export type CardItem = {
   url?: string;
   /** One line under the detail page's numbered list. */
   note?: string;
+  /** Products only: also list it on /projects under this category. */
+  category?: ProjectCategory;
 };
 
 /** The three card grids that follow the testimonial on the home page. */
@@ -367,7 +381,7 @@ export const cardGrids: {
         points: ["Reads and tags every incoming email", "Answers routine questions on its own", "Drafts replies for your team to approve", "Routes sales and urgent emails to the right person"],
       },
       {
-        title: "Aximest One", slug: "aximest-one",
+        title: "Aximest One", slug: "aximest-one", category: "Business Software",
         tag: "Retail & Business Software",
         url: "https://aximestone.com",
         body: "POS, inventory, outlets and accounts for retail businesses — one system, every shop type.",
@@ -376,7 +390,7 @@ export const cardGrids: {
         points: ["POS billing, barcodes and receipts", "Multi-outlet inventory and stock transfers", "Suppliers, purchase orders and expenses", "Staff, salaries and owner reports"],
       },
       {
-        title: "Jantrik School", slug: "jantrik-school",
+        title: "Jantrik School", slug: "jantrik-school", category: "Business Software",
         tag: "Education Software",
         // TODO(Omer): add `url` once Jantrik School has a live site.
         body: "Modular management software for schools, madrasas and coaching centres in Bangladesh.",
@@ -387,7 +401,7 @@ export const cardGrids: {
       },
       {
         // TODO(Omer): confirm the product name and slug; add `url` once it has a live site.
-        title: "Travel CRM", slug: "travel-crm",
+        title: "Travel CRM", slug: "travel-crm", category: "Business Software",
         tag: "Travel & Tourism Software",
         body: "CRM and accounts software built for tours and travel companies.",
         headline: "Clients, bookings and accounts for travel agencies.",
@@ -395,7 +409,7 @@ export const cardGrids: {
         points: ["Leads and client follow-ups", "Bookings and packages", "Invoices, payments and dues", "Accounts and profit reports"],
       },
       {
-        title: "BashaScan", slug: "bashascan",
+        title: "BashaScan", slug: "bashascan", category: "AI",
         tag: "AI · Real Estate",
         url: "https://basha-scan.netlify.app/",
         body: "AI property search for Dhaka — describe the home you want and get matched as listings appear.",
