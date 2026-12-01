@@ -262,6 +262,10 @@ export const projects: {
   image: string; scope: string[]; body: string;
   /** Live site, linked as "Visit website" from its /work page. */
   url?: string;
+  /** Opening paragraph on its /work page, when the default line won't do. */
+  intro?: string;
+  /** One line under the /work page's numbered list. */
+  note?: string;
 }[] = [
   { n: "01", name: "Styllar", slug: "styllar", kind: "Marketplace", group: "Web 3", image: "/images/projects/styllar.jpg",
     scope: ["Cross-chain marketplace", "On-chain royalties", "Batch listings", "High-volume settlement layer"],
@@ -325,6 +329,14 @@ export const projects: {
     url: "https://www.firstchair.app/",
     scope: ["App showcase", "Membership sign-up", "Frequently asked questions", "Blog and design guide"],
     body: "A website for First Chair, a membership app for furnishing your home: designs from a photo of your room, 100+ brands and a concierge team." },
+  // TODO(Omer): final product name. Never name the client or their business here.
+  { n: "18", name: "AI Room Visualizer", slug: "ai-room-visualizer", kind: "AI room visualisation", group: "AI",
+    // TODO(Omer): neutral placeholder; replace with the real before/after image
+    image: "/images/projects/ai-room-visualizer.webp",
+    scope: ["Room photo analysis with AI", "Best-match suggestions from the shop's own stock", "Realistic \"see it in your room\" images", "Works for curtains, furniture and paint shops"],
+    body: "Customers see a curtain hanging on their own wall before they buy it.",
+    intro: "Built for a curtain showroom. A customer brings a photo of their own room, and the AI reads its layout, wall colours, light and style. It suggests the best-matching curtains from the showroom's own stock, then creates a realistic image of that curtain on the customer's own wall. Customers can also pick any other curtain in the showroom and see it in their room the same way.",
+    note: "The same system works for furniture shops and paint shops: customers see the furniture, or the new wall colour, in a realistic image of their own room." },
 ];
 
 
@@ -348,6 +360,8 @@ export type CardItem = {
   note?: string;
   /** Industries only: slug of our own product built for this sector. */
   product?: string;
+  /** Industries only: slug of a /work project built for this sector, shown as a link. */
+  project?: string;
   /** Products only: also list it on /projects under this category. */
   category?: ProjectCategory;
 };
@@ -374,7 +388,7 @@ export const cardGrids: {
     base: "/industries",
     items: [
       {
-        title: "Retail & Fashion", slug: "ecommerce-retail", product: "aximest-one",
+        title: "Retail & Fashion", slug: "ecommerce-retail", product: "aximest-one", project: "ai-room-visualizer",
         body: "Storefronts built to scale.",
         intro: "Retailers need storefronts that stay fast on their busiest day and back offices that keep up with every order. We build both, connected to the stock, payment and delivery systems behind them.",
         points: ["Custom storefronts and mobile shopping apps", "Point of sale and multi-store inventory", "Payments, promotions and loyalty", "Sales analytics and demand forecasting"],
@@ -537,12 +551,13 @@ export const cardGrids: {
       title: p.name,
       body: p.body,
       slug: p.slug,
-      intro: p.url
+      intro: p.intro ?? (p.url
         ? `Our team worked on this website, live at ${new URL(p.url).hostname.replace(/^www\./, "")}.`
-        : `A ${p.kind} project from our ${p.group} work, shipped and running in production.`,
+        : `A ${p.kind} project from our ${p.group} work, shipped and running in production.`),
       points: p.scope,
       image: p.image,
       url: p.url,
+      note: p.note,
     })),
   },
 ];

@@ -21,6 +21,9 @@ export default function DetailView({ gridId, index }: { gridId: string; index: n
   const product = item.product
     ? cardGrids.find((g) => g.id === "products")!.items.find((p) => p.slug === item.product)
     : undefined;
+  const project = item.project
+    ? cardGrids.find((g) => g.id === "clients")!.items.find((p) => p.slug === item.project)
+    : undefined;
 
   return (
     <>
@@ -109,6 +112,15 @@ export default function DetailView({ gridId, index }: { gridId: string; index: n
           {product ? (
             <Link href={`/products/${product.slug}`} className={styles.explore} data-product>
               See our product: {product.title}
+              <span className={styles.exploreIcon}>
+                <ArrowRight />
+              </span>
+            </Link>
+          ) : null}
+
+          {project ? (
+            <Link href={`/work/${project.slug}`} className={styles.explore} data-product>
+              See our project: {project.title}
               <span className={styles.exploreIcon}>
                 <ArrowRight />
               </span>
