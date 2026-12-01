@@ -52,6 +52,47 @@ function ensureCanvas() {
  * `reveal` starts black and clears them away. Either way the order is random,
  * so the page breaks apart and reassembles a cell at a time.
  */
+/**
+ * Lands the new page where its link pointed: the #section if the URL has one
+ * and it exists, otherwise the top. Sections above it (pinned scenes, fonts,
+ * lazy parts) can still change height after the first paint, so for a short
+ * while it keeps the section in place, and stops as soon as the visitor scrolls
+ * or taps so it never fights them.
+ */
+const OFFSET = 20; // same gap SmoothScroll leaves for in-page anchor links
+const SETTLE_MS = 2000;
+
+function land() {
+  const hash = window.location.hash;
+  const target = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+  if (!target) {
+    window.__lenis?.scrollTo(0, { immediate: true });
+    return;
+  }
+
+  const go = () => {
+    if (window.__lenis) window.__lenis.scrollTo(target, { immediate: true, offset: -OFFSET });
+    else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - OFFSET, behavior: "instant" });
+  };
+
+  const inputs = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+  let frame = 0;
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    inputs.forEach((type) => window.removeEventListener(type, stop));
+  };
+  inputs.forEach((type) => window.addEventListener(type, stop, { passive: true }));
+
+  const until = performance.now() + SETTLE_MS;
+  const hold = (now: number) => {
+    if (Math.abs(target.getBoundingClientRect().top - OFFSET) > 2) go();
+    if (now < until) frame = requestAnimationFrame(hold);
+    else stop();
+  };
+  go();
+  frame = requestAnimationFrame(hold);
+}
+
 function play(mode: "cover" | "reveal") {
   return new Promise<void>((resolve) => {
     const canvas = ensureCanvas();
@@ -146,7 +187,7 @@ export default function PageTransition() {
     if (shown.current === pathname) return;
     shown.current = pathname;
     leaving.current = false;
-    window.__lenis?.scrollTo(0, { immediate: true });
+    land();
     if (reduced()) return;
     void play("reveal");
   }, [pathname, reduced]);
@@ -184,13 +225,13 @@ export default function PageTransition() {
       event.preventDefault();
 
       if (reduced()) {
-        router.push(url.pathname + url.search);
+        router.push(url.pathname + url.search + url.hash);
         return;
       }
 
       leaving.current = true;
       void play("cover").then(() => {
-        router.push(url.pathname + url.search);
+        router.push(url.pathname + url.search + url.hash);
       });
     };
 

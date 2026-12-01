@@ -14,8 +14,9 @@ import styles from "./CardGrid.module.css";
  * Section head over a three-up grid of grey cards. The cards rise in by
  * column once the grid reaches the viewport; hovering re-shuffles the label.
  */
-/** Our own products, for industry cards that point to one. */
+/** Our own products and client work, for industry cards that point to them. */
 const products = cardGrids.find((g) => g.id === "products")!;
+const work = cardGrids.find((g) => g.id === "clients")!;
 
 export default function CardGrid({
   grid,
@@ -41,6 +42,7 @@ export default function CardGrid({
       <ol className={styles.list} ref={list} data-wide={grid.wide || undefined}>
         {grid.items.map((item, i) => {
           const product = item.product ? products.items.find((p) => p.slug === item.product) : undefined;
+          const project = item.project ? work.items.find((p) => p.slug === item.project) : undefined;
           return (
           <li
             key={item.title}
@@ -71,6 +73,14 @@ export default function CardGrid({
               {product ? (
                 <Link href={`${products.base}/${product.slug}`} className={styles.product}>
                   <span>Our product: {product.title}</span>
+                  <span className={styles.arrow}>
+                    <ArrowRight />
+                  </span>
+                </Link>
+              ) : null}
+              {project ? (
+                <Link href={`${work.base}/${project.slug}`} className={styles.product}>
+                  <span>Our project: {project.title}</span>
                   <span className={styles.arrow}>
                     <ArrowRight />
                   </span>
