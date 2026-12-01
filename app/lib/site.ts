@@ -223,6 +223,15 @@ export const projects: {
   { n: "03", name: "Formula E: High Voltage", slug: "formula-e-high-voltage", kind: "GameFi", group: "Web 3", image: "/images/projects/formula-e.jpg",
     scope: ["Racing title", "Tokenised in-game assets", "In-game economy", "Custody layer players never see"],
     body: "A racing title with tokenised assets, an in-game economy and a custody layer players never have to think about." },
+  { n: "04", name: "Northbound Health", slug: "northbound-health", kind: "Platform", group: "Business Software", image: "/images/projects/northbound-health.jpg",
+    scope: ["Patient scheduling", "Health records", "Billing", "HIPAA-compliant platform"],
+    body: "A HIPAA-compliant care platform: scheduling, records and billing consolidated into one operational system." },
+  { n: "05", name: "Cargoline", slug: "cargoline", kind: "Logistics", group: "Business Software", image: "/images/projects/cargoline.jpg",
+    scope: ["Fleet telemetry", "Route optimisation", "Dispatch console", "Replaced a decade of spreadsheets"],
+    body: "Fleet telemetry, route optimisation and a dispatch console replacing a decade of spreadsheets." },
+  { n: "06", name: "Ledgerbase", slug: "ledgerbase", kind: "Fintech", group: "Business Software", image: "/images/projects/ledgerbase.jpg",
+    scope: ["Double-entry ledger", "Reconciliation engine", "Built for millions of daily postings"],
+    body: "A double-entry ledger and reconciliation engine handling millions of daily postings." },
 ];
 
 
