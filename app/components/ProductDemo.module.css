@@ -167,6 +167,7 @@
 .body {
   position: relative; /* the detail drawer's frame */
   grid-area: 1 / 1;
+  transform: translateY(1.5em);
   min-height: 0;
   display: grid;
   grid-template-columns: minmax(150px, 2fr) 10fr;
@@ -180,7 +181,10 @@
 .body[data-on] {
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.6s linear 0.15s;
+  transform: none;
+  transition:
+    opacity 0.5s linear,
+    transform 1s var(--ease-expo-out);
 }
 
 .nav {
@@ -1056,3 +1060,206 @@
     overflow: hidden;
   }
 }
+
+/* ================= home page: window + description side by side ================= */
+.stage { display: block; }
+
+.stage[data-split] {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  gap: var(--grid-gutter);
+  align-items: stretch;
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: var(--clamp-16);
+  min-width: 0;
+  padding-top: var(--clamp-8);
+  border-top: 1px solid var(--grey-500);
+  color: var(--black);
+}
+
+.aboutCode {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--clamp-12);
+  text-transform: uppercase;
+}
+
+.aboutCode span:first-child { color: var(--red-500); }
+
+.aboutTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: max(28px, 2.4vw);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.aboutLead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: max(17px, 1.25vw);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.aboutBody {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+  margin: 0;
+  font-size: var(--clamp-14);
+  line-height: 1.4;
+  color: var(--grey-900);
+}
+
+.aboutPoints {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--clamp-14);
+}
+
+.aboutPoints li {
+  display: grid;
+  grid-template-columns: 2.4em 1fr;
+  padding: 7px 0;
+  border-top: var(--border);
+}
+
+.aboutPoints li:last-child { border-bottom: var(--border); }
+
+.aboutPoints span {
+  font-family: var(--font-mono);
+  font-size: var(--clamp-12);
+  color: var(--grey-900);
+}
+
+.aboutHint {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: var(--clamp-12);
+  border-radius: 4px;
+  background: var(--grey-100);
+  font-size: var(--clamp-14);
+  line-height: 1.35;
+}
+
+.aboutHint > span:first-child {
+  font-weight: 400;
+  font-family: var(--font-mono);
+  font-size: var(--clamp-12);
+  text-transform: uppercase;
+  color: var(--red-500);
+}
+
+.aboutLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.aboutLinks a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--clamp-12);
+  padding: 10px 12px;
+  border: 1px solid var(--black);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--clamp-12);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  transition: background-color 0.3s var(--ease-power2-out), color 0.3s var(--ease-power2-out);
+}
+
+.aboutLinks a:first-child { background: var(--black); color: var(--white); }
+.aboutLinks a:hover { background: var(--red-500); border-color: var(--red-500); color: var(--black); }
+
+.aboutIcon { display: flex; width: var(--clamp-12); height: var(--clamp-10); }
+
+/* under 1200px the window needs the full width: the description sits above it, shorter */
+@media (max-width: 1199px) {
+  .stage[data-split] { grid-template-columns: 1fr; }
+  .about { order: -1; padding-bottom: var(--clamp-8); }
+  .aboutBody, .aboutPoints { display: none; }
+  .aboutLinks { flex-direction: row; flex-wrap: wrap; margin-top: 0; }
+}
+
+/* ---- the panel's entrances, in the site's own vocabulary ---- */
+
+/* name: rises out of its mask, as the service titles do */
+.aboutTitle { overflow: hidden; padding-bottom: 0.06em; }
+
+.aboutTitle > span {
+  display: inline-block;
+  transform: translateY(105%);
+  opacity: 0;
+  transition: transform 1s var(--ease-expo-out) 0.05s, opacity 0.4s linear 0.05s;
+}
+
+.about[data-in] .aboutTitle > span { transform: none; opacity: 1; }
+
+/* copy, hint and links: fade up a beat apart */
+.about [data-rise] {
+  opacity: 0;
+  transform: translateY(1em);
+  transition:
+    opacity 0.6s var(--ease-power2-out) var(--d, 0s),
+    transform 0.9s var(--ease-expo-out) var(--d, 0s);
+}
+
+.about[data-in] [data-rise] { opacity: 1; transform: none; }
+
+/* features: slide in from the left while their rules draw, as on the detail pages */
+.aboutPoints li {
+  position: relative;
+  border-top: 0 !important;
+  opacity: 0;
+  transform: translateX(-2em);
+  transition:
+    opacity 0.6s var(--ease-power2-out) var(--d, 0s),
+    transform 0.6s var(--ease-power2-out) var(--d, 0s);
+}
+
+.aboutPoints li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  border-top: var(--border);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.6s var(--ease-power3-out) var(--d, 0s);
+}
+
+.about[data-in] .aboutPoints li { opacity: 1; transform: none; }
+.about[data-in] .aboutPoints li::before { clip-path: inset(0); }
+
+/* the bottom rule draws last */
+.aboutPoints { position: relative; }
+.aboutPoints li:last-child { border-bottom: 0; }
+
+.aboutPoints::after {
+  content: "";
+  display: block;
+  border-top: var(--border);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.6s var(--ease-power3-out) 0.65s;
+}
+
+.about[data-in] .aboutPoints::after { clip-path: inset(0); }

@@ -1,11 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import {
   Suspense, lazy, useCallback, useEffect, useRef, useState,
   type ComponentType, type LazyExoticComponent,
 } from "react";
 import type { DemoProps } from "./demos/kit";
 import { cardGrids } from "../lib/site";
+import ScrambleText from "./Scramble";
+import { ArrowRight, ArrowUpRight } from "./Icons";
 import styles from "./ProductDemo.module.css";
 
 /** The products section's own cards, so the tabs follow any rename there. */
@@ -24,46 +27,56 @@ const SCREENS: {
   url: string;
   nav: string[];
   own?: boolean;
+  /** One thing to try, shown beside the window on the home page. */
+  hint: string;
 }[] = [
   {
     Screen: lazy(() => import("./demos/Erp")),
     url: "erp.demo.aximest.app/overview",
+    hint: "Open Orders, click an order to see what is in it, then mark it as shipped.",
     nav: ["Overview", "Orders", "Inventory", "Customers", "Automations", "Reports"],
   },
   {
     Screen: lazy(() => import("./demos/Crm")),
     url: "crm.demo.aximest.app/pipeline",
+    hint: "Click a deal on the board and move it to the next stage.",
     nav: ["Pipeline", "Contacts", "Companies", "Tasks", "Sequences", "Reports"],
   },
   {
     Screen: lazy(() => import("./demos/Pulse")),
     url: "pulse.demo.aximest.app/regions",
+    hint: "Pick a region to filter the numbers, then click an account.",
     nav: ["Overview", "Regions", "Products", "Customers", "Sources", "Alerts"],
   },
   {
     Screen: lazy(() => import("./demos/Inbox")),
     url: "inbox.demo.aximest.app/support",
+    hint: "Click an email to read the reply the AI drafted, then approve it.",
     nav: ["Support", "Sales", "Billing", "Escalated", "Rules", "Analytics"],
   },
   {
     Screen: lazy(() => import("./demos/One")),
     url: "one.demo.aximest.app",
+    hint: "Go to Register, add a few products and complete a sale. Then check how the stock went down.",
     nav: ["Overview", "Register", "Inventory", "Outlets", "Suppliers", "Reports"],
     own: true,
   },
   {
     Screen: lazy(() => import("./demos/School")),
     url: "school.demo.aximest.app",
+    hint: "Open Fees and mark a fee as paid, or open Exams and click a student for their marksheet.",
     nav: ["Overview", "Students", "Fees", "Exams", "Attendance"],
   },
   {
     Screen: lazy(() => import("./demos/Travel")),
     url: "travel.demo.aximest.app",
+    hint: "Open Leads and move a client to the next stage, or open Accounts to mark an invoice paid.",
     nav: ["Overview", "Leads", "Bookings", "Accounts"],
   },
   {
     Screen: lazy(() => import("./demos/Basha")),
     url: "basha-scan.netlify.app",
+    hint: "This is the live site, not a mock. Describe the flat you want and try a search.",
     nav: [],
     own: true,
   },
@@ -223,6 +236,7 @@ export default function ProductDemo({ only }: { only?: number }) {
         </div>
       ) : null}
 
+      <div className={styles.stage} data-split={only === undefined || undefined}>
       <div
         className={styles.app}
         id="demo-window"
@@ -238,7 +252,9 @@ export default function ProductDemo({ only }: { only?: number }) {
             <i />
             <i />
           </span>
-          <span className={styles.url}>{SCREENS[active].url}</span>
+          <ScrambleText key={SCREENS[active].url} className={styles.url}>
+            {SCREENS[active].url}
+          </ScrambleText>
           {SCREENS[active].nav.length ? (
             <button
               type="button"
@@ -268,6 +284,73 @@ export default function ProductDemo({ only }: { only?: number }) {
           </p>
         </div>
       </div>
+
+      {/* home page: what the product is and what to try, beside the window */}
+      {only === undefined ? <About key={active} index={active} /> : null}
+      </div>
     </div>
+  );
+}
+
+/**
+ * The panel beside the window. It is keyed by product, so every switch plays
+ * the site's own entrances again: mono labels scramble, the name rises out of
+ * its mask, the copy fades up and the features slide in with their rules
+ * drawing across, a beat apart.
+ */
+function About({ index }: { index: number }) {
+  const p = PRODUCTS[index];
+  const [shown, setShown] = useState(false);
+  // a frame after mount, so the transitions run from their hidden state
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setShown(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  const d = (n: number) => ({ ["--d" as string]: `${n * 0.08}s` });
+
+  return (
+    <aside className={styles.about} data-in={shown || undefined} aria-label={`About ${p.title}`}>
+      <p className={styles.aboutCode}>
+        <ScrambleText>{`PRD ${String(index + 1).padStart(3, "0")}`}</ScrambleText>
+        {p.tag ? <ScrambleText delay={0.1}>{p.tag}</ScrambleText> : null}
+      </p>
+      <h3 className={styles.aboutTitle}>
+        <span>{p.title}</span>
+      </h3>
+      <p className={styles.aboutLead} data-rise style={d(2)}>
+        {p.headline ?? p.body}
+      </p>
+      <p className={styles.aboutBody} data-rise style={d(3)}>
+        {p.intro}
+      </p>
+      <ol className={styles.aboutPoints}>
+        {p.points.map((point, i) => (
+          <li key={point} style={d(4 + i)}>
+            <ScrambleText delay={0.3 + i * 0.08}>{String(i + 1).padStart(2, "0")}</ScrambleText>
+            {point}
+          </li>
+        ))}
+      </ol>
+      <p className={styles.aboutHint} data-rise style={d(8)}>
+        <ScrambleText delay={0.5}>Try it</ScrambleText>
+        {SCREENS[index].hint}
+      </p>
+      <div className={styles.aboutLinks} data-rise style={d(9)}>
+        <Link href={`/products/${p.slug}`}>
+          Explore {p.title}
+          <span className={styles.aboutIcon}>
+            <ArrowRight />
+          </span>
+        </Link>
+        {p.url ? (
+          <a href={p.url} target="_blank" rel="noopener">
+            Visit live site
+            <span className={styles.aboutIcon}>
+              <ArrowUpRight />
+            </span>
+          </a>
+        ) : null}
+      </div>
+    </aside>
   );
 }

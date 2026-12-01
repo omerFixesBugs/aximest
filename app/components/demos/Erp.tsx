@@ -50,7 +50,7 @@ export default function Erp({ on, view, toast }: DemoProps) {
             items={orders.filter((o) => filter === "All" || o.status === filter)}
             keyOf={(o) => o.id}
             label={(o) => `Open order ${o.id}`}
-            cols="5em 2fr 1fr 1fr 7em"
+            cols="5em 2fr 1fr 1fr auto"
             head={["Order", "Customer", "Date", "Total", "Status"]}
             cells={(o) => [o.id, o.customer, o.date, money(total(o)), <Badge key="s" tone={statusTone(o.status)}>{o.status}</Badge>]}
             onOpen={(o) => setOpen(o.id)}
@@ -66,7 +66,7 @@ export default function Erp({ on, view, toast }: DemoProps) {
           <Rows
             items={stock.filter((s) => matches(qStock, s.name, s.sku))}
             keyOf={(s) => s.sku}
-            cols="6em 2fr 1fr 1fr 9em"
+            cols="6em 2fr 1fr 1fr auto"
             head={["SKU", "Item", "On hand", "Reorder at", ""]}
             cells={(s) => [
               s.sku,
@@ -110,7 +110,7 @@ export default function Erp({ on, view, toast }: DemoProps) {
           <Rows
             items={autos}
             keyOf={(a) => a.name}
-            cols="2fr 1.4fr 5em 6em"
+            cols="2fr 1.4fr 5em auto"
             head={["Automation", "Runs when", "Runs", ""]}
             cells={(a) => [
               a.name,
@@ -140,7 +140,7 @@ export default function Erp({ on, view, toast }: DemoProps) {
           <Rows
             items={REPORTS}
             keyOf={(r) => r.name}
-            cols="2fr 1fr 1fr 6em"
+            cols="2fr 1fr 1fr auto"
             head={["Report", "Schedule", "Last sent", ""]}
             cells={(r) => [r.name, r.schedule, r.last, <Btn key="e" onClick={toast}>Export</Btn>]}
           />
@@ -166,7 +166,7 @@ export default function Erp({ on, view, toast }: DemoProps) {
           <Rows
             items={order.lines}
             keyOf={(l) => l.item}
-            cols="2fr 3em 5em"
+            cols="2fr 3em auto"
             head={["Item", "Qty", "Amount"]}
             cells={(l) => [l.item, l.qty, money(l.qty * l.price)]}
           />

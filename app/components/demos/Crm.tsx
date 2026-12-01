@@ -91,7 +91,7 @@ export default function Crm({ on, view, toast }: DemoProps) {
             items={deals}
             keyOf={(d) => d.company}
             label={(d) => `Open deal: ${d.company}`}
-            cols="2fr 1fr 1fr 5em"
+            cols="2fr 1fr 1fr auto"
             head={["Company", "Stage", "Deal value", "Owner"]}
             cells={(d) => [d.company, <Badge key="s" tone={d.stage === "Won" ? "good" : undefined}>{d.stage}</Badge>, money(d.value), d.owner]}
             onOpen={(d) => setOpen(d.company)}

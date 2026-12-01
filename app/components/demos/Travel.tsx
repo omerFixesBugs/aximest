@@ -24,7 +24,7 @@ export default function Travel({ on, view, toast }: DemoProps) {
       items={BOOKINGS}
       keyOf={(b) => b.id}
       label={(b) => `Open booking ${b.id}`}
-      cols="5em 1.4fr 2fr 1fr 6em"
+      cols="5em 1.4fr 2fr 1fr auto"
       head={["Booking", "Client", "Package", "Dates", "Payment"]}
       cells={(b) => [
         b.id,
@@ -110,7 +110,7 @@ export default function Travel({ on, view, toast }: DemoProps) {
           <Rows
             items={invoices.filter((i) => show === "All" || i.paid === (show === "Paid"))}
             keyOf={(i) => i.no}
-            cols="6em 1.6fr 1fr 1fr 8em"
+            cols="6em 1.6fr 1fr 1fr auto"
             head={["Invoice", "Client", "Amount", "Due date", "Status"]}
             cells={(i) => [
               i.no,

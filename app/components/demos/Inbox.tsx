@@ -52,7 +52,7 @@ export default function Inbox({ on, view, toast }: DemoProps) {
         <Rows
           items={rules}
           keyOf={(r) => r.name}
-          cols="1fr 5em"
+          cols="1fr auto"
           cells={(r) => [
             r.name,
             <button

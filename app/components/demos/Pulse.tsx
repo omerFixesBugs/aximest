@@ -19,7 +19,7 @@ export default function Pulse({ on, view, go, toast }: DemoProps) {
       items={list}
       keyOf={(a) => a.name}
       label={(a) => `Open ${a.name}`}
-      cols="2fr 1fr 1fr 4em"
+      cols="2fr 1fr 1fr auto"
       head={["Account", "Region", "Revenue", ""]}
       cells={(a) => [a.name, a.region, a.value, <em key="c" data-down={a.change.startsWith("-") || undefined}>{a.change}</em>]}
       onOpen={(a) => setOpen(a.name)}
@@ -107,7 +107,7 @@ export default function Pulse({ on, view, go, toast }: DemoProps) {
           <Rows
             items={PRODUCTS}
             keyOf={(p) => p.name}
-            cols="2fr 1fr 1fr 4em"
+            cols="2fr 1fr 1fr auto"
             head={["Product line", "Revenue", "Margin", ""]}
             cells={(p) => [p.name, p.revenue, p.margin, <em key="c">{p.change}</em>]}
           />
@@ -131,7 +131,7 @@ export default function Pulse({ on, view, go, toast }: DemoProps) {
           <Rows
             items={SOURCES}
             keyOf={(s) => s.name}
-            cols="1.4fr 2fr 1fr 6em"
+            cols="1.4fr 2fr 1fr auto"
             head={["Source", "Brings in", "Last sync", ""]}
             cells={(s) => [s.name, s.kind, s.synced, <Btn key="s" onClick={toast}>Sync now</Btn>]}
           />
@@ -146,7 +146,7 @@ export default function Pulse({ on, view, go, toast }: DemoProps) {
           <Rows
             items={alerts}
             keyOf={(a) => a.text}
-            cols="2fr 1fr 8em"
+            cols="2fr 1fr auto"
             cells={(a) => [
               a.read ? a.text : <b key="t">{a.text}</b>,
               a.when,
