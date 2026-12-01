@@ -81,6 +81,42 @@
 
 .card:hover .indicator { background-color: var(--black); }
 
+/* industries where we run our own product */
+.badge {
+  align-self: flex-start;
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: var(--red-500);
+  color: var(--black);
+  font-family: var(--font-mono);
+  font-size: var(--clamp-12);
+  line-height: 1;
+  text-transform: uppercase;
+  transition: background-color 0.3s var(--ease-power2-out), color 0.3s var(--ease-power2-out);
+}
+
+.card:hover .badge { background: var(--black); color: var(--white); }
+
+/* sits above the card's own link, so it opens the product instead */
+.product {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 var(--clamp-16);
+  border-top: 1px dashed var(--grey-600);
+  font-family: var(--font-mono);
+  font-size: var(--clamp-12);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.product:hover span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+.card:hover .product { border-top-color: var(--black); }
+
 .content {
   flex: 1;
   display: grid;

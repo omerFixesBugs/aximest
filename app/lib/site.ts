@@ -223,15 +223,6 @@ export const projects: {
   { n: "03", name: "Formula E: High Voltage", slug: "formula-e-high-voltage", kind: "GameFi", group: "Web 3", image: "/images/projects/formula-e.jpg",
     scope: ["Racing title", "Tokenised in-game assets", "In-game economy", "Custody layer players never see"],
     body: "A racing title with tokenised assets, an in-game economy and a custody layer players never have to think about." },
-  { n: "04", name: "Northbound Health", slug: "northbound-health", kind: "Platform", group: "Business Software", image: "/images/projects/northbound-health.jpg",
-    scope: ["Patient scheduling", "Health records", "Billing", "HIPAA-compliant platform"],
-    body: "A HIPAA-compliant care platform: scheduling, records and billing consolidated into one operational system." },
-  { n: "05", name: "Cargoline", slug: "cargoline", kind: "Logistics", group: "Business Software", image: "/images/projects/cargoline.jpg",
-    scope: ["Fleet telemetry", "Route optimisation", "Dispatch console", "Replaced a decade of spreadsheets"],
-    body: "Fleet telemetry, route optimisation and a dispatch console replacing a decade of spreadsheets." },
-  { n: "06", name: "Ledgerbase", slug: "ledgerbase", kind: "Fintech", group: "Business Software", image: "/images/projects/ledgerbase.jpg",
-    scope: ["Double-entry ledger", "Reconciliation engine", "Built for millions of daily postings"],
-    body: "A double-entry ledger and reconciliation engine handling millions of daily postings." },
 ];
 
 
@@ -253,6 +244,8 @@ export type CardItem = {
   url?: string;
   /** One line under the detail page's numbered list. */
   note?: string;
+  /** Industries only: slug of our own product built for this sector. */
+  product?: string;
   /** Products only: also list it on /projects under this category. */
   category?: ProjectCategory;
 };
@@ -279,6 +272,30 @@ export const cardGrids: {
     base: "/industries",
     items: [
       {
+        title: "Retail & Fashion", slug: "ecommerce-retail", product: "aximest-one",
+        body: "Storefronts built to scale.",
+        intro: "Retailers need storefronts that stay fast on their busiest day and back offices that keep up with every order. We build both, connected to the stock, payment and delivery systems behind them.",
+        points: ["Custom storefronts and mobile shopping apps", "Point of sale and multi-store inventory", "Payments, promotions and loyalty", "Sales analytics and demand forecasting"],
+      },
+      {
+        title: "Education", slug: "education", product: "jantrik-school",
+        body: "Software for schools, madrasas and coaching centres.",
+        intro: "Schools, madrasas and coaching centres keep students, fees, exams and attendance in many separate places. We build software that puts them in one system, and we run our own: Jantrik School.",
+        points: ["Students, admissions and classes", "Fees with online bKash / Nagad payments", "Exams, results and marksheets", "Attendance with card, fingerprint or face devices"],
+      },
+      {
+        title: "Travel & Tourism", slug: "travel-tourism", product: "travel-crm",
+        body: "CRM and accounts for travel agencies.",
+        intro: "Tour and travel companies follow up with clients, manage bookings and chase payments every day. We build CRM and accounts software that keeps every lead, booking and due in one place, including our own Travel CRM.",
+        points: ["Leads and client follow-ups", "Bookings and packages", "Invoices, payments and dues", "Accounts and profit reports"],
+      },
+      {
+        title: "Real Estate", slug: "real-estate", product: "bashascan",
+        body: "PropTech and investment platforms.",
+        intro: "Developers, agencies and property investors juggle listings, tenants and money across many systems. We build PropTech that keeps every property and every payment in view.",
+        points: ["Listing and property portals", "Tenant, lease and maintenance management", "Investment and portfolio tracking", "Sales pipelines and agent tools"],
+      },
+      {
         title: "Automotive", slug: "automotive",
         body: "Retail, dealer, and marketing platforms.",
         intro: "Dealer groups and automotive retailers run on stock, leads and service bookings spread across too many tools. We build the platforms that bring them into one place, from the showroom floor to the service bay.",
@@ -303,12 +320,6 @@ export const cardGrids: {
         points: ["Patient records and scheduling", "Lab and diagnostics workflows", "Billing and claims processing", "Privacy-first architecture, built to HIPAA standards"],
       },
       {
-        title: "E-commerce & Retail", slug: "ecommerce-retail",
-        body: "Storefronts built to scale.",
-        intro: "Retailers need storefronts that stay fast on their busiest day and back offices that keep up with every order. We build both, connected to the stock, payment and delivery systems behind them.",
-        points: ["Custom storefronts and mobile shopping apps", "Point of sale and multi-store inventory", "Payments, promotions and loyalty", "Sales analytics and demand forecasting"],
-      },
-      {
         title: "Insurance", slug: "insurance",
         body: "Quoting, policy, and claims systems.",
         intro: "Insurers and brokers handle large volumes of quotes, policies and claims that still move by email and spreadsheet. We build the systems that make each step faster and easier to audit.",
@@ -319,12 +330,6 @@ export const cardGrids: {
         body: "Regulated fintech and compliance.",
         intro: "Financial products carry strict rules on security, accuracy and reporting. We build fintech platforms and internal tools that meet those rules without slowing the business down.",
         points: ["Ledgers, payments and reconciliation", "KYC, onboarding and compliance checks", "Lending and account management platforms", "Regulatory and management reporting"],
-      },
-      {
-        title: "Real Estate", slug: "real-estate",
-        body: "PropTech and investment platforms.",
-        intro: "Developers, agencies and property investors juggle listings, tenants and money across many systems. We build PropTech that keeps every property and every payment in view.",
-        points: ["Listing and property portals", "Tenant, lease and maintenance management", "Investment and portfolio tracking", "Sales pipelines and agent tools"],
       },
       {
         title: "Research & Public Sector", slug: "research-public-sector",

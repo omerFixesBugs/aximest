@@ -9,6 +9,11 @@ import { ArrowRight } from "./Icons";
 import { projects } from "../lib/site";
 import styles from "./WorkTornado.module.css";
 
+// the headline counts the projects, so it stays true as work is added or removed
+const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+const COUNT_WORD = WORDS[projects.length] ?? String(projects.length);
+const COUNT = `/${String(projects.length).padStart(3, "0")}`;
+
 /* ------------------------------------------------------------------
    Helix geometry. Each card sits ROTATION_ANGLE further around a
    vertical axis than the one below it and CARD_Y_SPACING of a card
@@ -335,14 +340,14 @@ export default function WorkTornado() {
               Selected Work
             </ScrambleText>
             <ScrambleText className={styles.count} delay={0.3}>
-              {`/00${projects.length}`}
+              {COUNT}
             </ScrambleText>
           </div>
 
           <h2 className={styles.title}>
-            Six problems.
+            {COUNT_WORD} problems.
             <br />
-            Six systems that hold.
+            {COUNT_WORD} systems that hold.
           </h2>
 
           <p className={styles.note}>
@@ -405,10 +410,10 @@ export default function WorkTornado() {
         <div className={styles.head}>
           <span className={styles.slash}>/</span>
           <span className={styles.label}>Selected Work</span>
-          <span className={styles.count}>{`/00${projects.length}`}</span>
+          <span className={styles.count}>{COUNT}</span>
         </div>
 
-        <h2 className={styles.title}>Six problems. Six systems that hold.</h2>
+        <h2 className={styles.title}>{`${COUNT_WORD} problems. ${COUNT_WORD} systems that hold.`}</h2>
 
         <ul className={styles.grid}>
           {projects.map((project, i) => (

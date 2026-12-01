@@ -283,3 +283,6 @@
 
 /* the product pages' demo window, between the list and "More in" */
 .demo { padding-bottom: var(--clamp-from-100-80); }
+
+/* industry pages: the link to our own product for that sector */
+.explore[data-product] { gap: var(--clamp-12); align-self: flex-start; }

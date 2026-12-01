@@ -10,9 +10,6 @@ All photos from [Unsplash](https://unsplash.com), used under the [Unsplash Licen
 | `projects/styllar.jpg` | Malicki M Beser | https://unsplash.com/photos/PKMvkg7vnUo |
 | `projects/sonr.jpg` | maks_d | https://unsplash.com/photos/lTOM38wVEGM |
 | `projects/formula-e.jpg` | Rico Reynaldi | https://unsplash.com/photos/K3rlNbikyg4 |
-| `projects/northbound-health.jpg` | National Cancer Institute | https://unsplash.com/photos/NFvdKIhxYlU |
-| `projects/cargoline.jpg` | Daniel Miksha | https://unsplash.com/photos/37mW7MvAOvU |
-| `projects/ledgerbase.jpg` | Maxim Hopman | https://unsplash.com/photos/fiXLQXAhCfk |
 | `testimonial.jpg` | Fatemeh Rezvani | https://unsplash.com/photos/gr2KN6sW5wk |
 | `articles/ml-medical-imaging.jpg` | National Cancer Institute | https://unsplash.com/photos/BDKid0yJcAk |
 | `articles/ml-retail.jpg` | Tim Ziegelbaum | https://unsplash.com/photos/hljsm19I4Ps |
